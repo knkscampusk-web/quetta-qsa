@@ -329,8 +329,10 @@ async function winRosterRun(date, note){
     // 접수대장 색인: 수험번호 → {course, sex}
     const hdr=(rows[0]||[]).map(_wn);
     const ix=n=>hdr.indexOf(_wn(n));
-    const Ix={ sid:ix('수험번호'), 접수:ix('접수일'), 과정:ix('시험유형'), 성별:ix('성별') };
-    const miss=Object.keys(Ix).filter(k=>Ix[k]<0);
+    const Ix={ sid:ix('수험번호'), 접수:ix('접수일'), 과정:ix('시험유형'), 성별:ix('성별'),
+               선금:ix('예비 교습비') };
+    // 선금(예비 교습비)은 '이미 등록된 사람' 판정용 — 없으면 판정만 생략하고 집계는 계속한다.
+    const miss=Object.keys(Ix).filter(k=>k!=='선금' && Ix[k]<0);
     if(miss.length) throw new Error('접수대장 열 없음: '+miss.join(', '));
     const info={};
     const sy=+String(date).slice(0,4);
@@ -340,7 +342,8 @@ async function winRosterRun(date, note){
       const sid=String(row[Ix.sid]==null?'':row[Ix.sid]).replace(/\s/g,'');
       const course=String(row[Ix.과정]||'').trim();
       const sex=String(row[Ix.성별]||'').trim()==='남'?'M':'F';
-      if(sid) info[sid]={course,sex};
+      const pre = Ix.선금>=0 ? winYmd(row[Ix.선금], sy) : '';
+      if(sid) info[sid]={course,sex,pre};
       if(WIN_COURSES.indexOf(course)>=0 && winYmd(row[Ix.접수],sy)===date) out[course].jubsu++;
     }
 
@@ -353,8 +356,18 @@ async function winRosterRun(date, note){
       const g=(f&&f.sex)||'F';
       out[course][field+g]++;
     };
+    // 접수대장 '예비 교습비'에 기준일보다 앞선 날짜가 있으면 그날 이미 등록된 사람이다.
+    // (기입 미리보기에서 '건너뜀'으로 뜨는 바로 그 상태 — 오늘 결제 건이 또 들어와도 신규 등록이 아니다.)
+    // 경영지원 대시보드가 등록으로 안 잡는데 우리만 잡아 인원이 뜨던 원인.
+    const 기등록=[];
     daily.reg.forEach(x=>{
       if(x.kind==='잔금'){ bump(x.sid, x.course, 'full'); return; }   // 완납전환 — 등록 아님
+      const f0=info[x.sid];
+      if(f0 && f0.pre && f0.pre < date){
+        기등록.push(`${x.sid}${x.name?' '+x.name:''}(${f0.pre.slice(5).replace('-','/')} 등록)`);
+        if(x.kind==='완납') bump(x.sid, x.course, 'full');   // 완납계는 올려야 한다
+        return;
+      }
       bump(x.sid, x.course, 'reg');
       if(x.kind==='완납') bump(x.sid, x.course, 'full');
     });
@@ -367,16 +380,22 @@ async function winRosterRun(date, note){
     // 전일값은 저장된 '등록인원/접수 계/완납계' 칸을 믿지 않는다.
     // 그 칸들은 과거에 전일값이 끊긴 채 저장돼 음수가 남아 있을 수 있다.
     // 지난 등록 보기와 동일하게 '일별 증감을 처음부터 누적'해서 구한다(그 값은 정확함).
-    let noPrev=true, prevDate=null, prevAgg=null;
+    // 전일값은 '처음부터의 누적'이라 과거 날짜가 단 하루만 빠져도 통째로 어긋난다.
+    // localStorage 캐시는 (다른 PC에서 과거 날짜를 저장/수정한 경우) 그 날짜를 영영 모른다.
+    // → 등록잡기 때마다 Firestore를 전량 다시 읽는다. 하루 몇 번뿐이라 읽기 비용도 무시 가능.
+    let noPrev=true, prevDate=null, prevAgg=null, usedDates=[];
+    try{ await loadRawlogAll(true); }
+    catch(e){ console.warn('rawlog 강제 새로고침 실패 — 캐시로 진행', e); }
     try{
       if(!HIST.dates.length) await loadRawlogAll();
       const cand=HIST.dates.filter(d=>d<date).sort();
       if(cand.length){
         prevDate=cand[cand.length-1];
         prevAgg=buildWinterHist(prevDate);
+        usedDates=HIST.dates.filter(d=>d<=prevDate).sort();
         noPrev=false;
       }
-    }catch(e){ noPrev=true; prevDate=null; prevAgg=null; }
+    }catch(e){ noPrev=true; prevDate=null; prevAgg=null; usedDates=[]; }
     const prevOf=(course,field)=>{
       if(!prevAgg) return 0;
       const b=prevAgg.rows.find(x=>x.course===course);
@@ -401,9 +420,10 @@ async function winRosterRun(date, note){
       b.누적여 = prevOf(c,'누적여') + b.regF - b.refF;
     });
 
-    WINR={ date, rows:WIN_COURSES.map(c=>out[c]), 미매칭, noPrev, prevDate: noPrev?null:prevDate };
+    WINR={ date, rows:WIN_COURSES.map(c=>out[c]), 미매칭, 기등록, noPrev, prevDate: noPrev?null:prevDate, usedDates };
     winDashRender();
     note.innerHTML=`✅ 접수대장 ${rows.length-1}행 · 일일명단 등록 ${daily.reg.length} · 환불 ${daily.ref.length} 집계 완료`
+      + (기등록.length?` <span style="color:var(--gold)">(이미 등록된 사람 ${기등록.length}건 제외)</span>`:'')
       + (미매칭.length?` <span style="color:var(--red)">(접수대장에 없는 수험번호 ${미매칭.length}건: ${미매칭.join(', ')})</span>`:'');
     switchTab('dash');
   }catch(e){
@@ -482,8 +502,51 @@ function winDashRender(){
         <td class="mono">${capT||'—'}</td><td class="mono">${pct(T.등록인원,capT)}</td></tr>
     </tbody></table>`;
 
-  $R.getElementById('winWarn').innerHTML = WINR.noPrev
-    ? `<div class="note" style="color:var(--red)">전일 저장본이 없어 전일등록을 0으로 잡았습니다. 매일 <b>현황 저장</b>을 눌러야 다음날로 이어집니다.</div>` : '';
+  // 전일값은 '저장된 날짜 전부의 누적'이다. 어느 날짜를 읽어서 만든 값인지 항상 보여준다.
+  // (한 날짜가 빠지면 숫자가 조용히 어긋나므로, 눈으로 바로 확인할 수 있어야 한다.)
+  // 저장본 한 줄에는 그날 '증감'과, 그날 앱이 믿었던 '등록인원(누계)'이 함께 들어 있다.
+  // 둘을 맞대보면 체인이 끊긴 날짜를 앱이 스스로 짚을 수 있다 — 사람이 대조할 필요가 없다.
+  const _ud=WINR.usedDates||[];
+  let _basis='';
+  if(_ud.length){
+    let cum=0; const brk=[];
+    const li=_ud.map(d=>{
+      const rows=(HIST.byDate[d]&&HIST.byDate[d].rows)||[];
+      let r=0,f=0,saved=0,hasSaved=false;
+      rows.forEach(x=>{ if(!Array.isArray(x)) return;
+        r+=(parseInt(winGet(x,'등록-남'))||0)+(parseInt(winGet(x,'등록-여'))||0);
+        f+=Math.abs(parseInt(winGet(x,'환불-남'))||0)+Math.abs(parseInt(winGet(x,'환불-여'))||0);
+        const s=parseInt(winGet(x,'등록인원')); if(!isNaN(s)){ saved+=s; hasSaved=true; } });
+      cum += r-f;
+      const bad = hasSaved && saved!==cum;
+      if(bad) brk.push({d, saved, cum});
+      const md=d.slice(5).replace('-','/');
+      return `<div style="display:flex;gap:10px;${bad?'color:var(--red);font-weight:700':''}">
+        <span style="width:48px">${md}</span>
+        <span style="width:88px">+${r}${f?` <span style="color:var(--red)">-${f}</span>`:''}</span>
+        <span style="width:86px">누적 ${cum}</span>
+        <span>저장본 ${hasSaved?saved:'—'}${bad?` ⚠ ${saved-cum>0?'+':''}${saved-cum}`:''}</span></div>`;
+    }).join('');
+    const first=brk[0];
+    _basis=
+      (first?`<div class="warn">⚠ <b>${first.d.slice(5).replace('-','/')}</b>부터 체인이 끊겼습니다 —
+        그날 저장본의 등록인원은 <b>${first.saved}</b>인데 증감을 처음부터 더하면 <b>${first.cum}</b>입니다
+        (차이 ${first.saved-first.cum>0?'+':''}${first.saved-first.cum}).
+        그날 ‘현황 저장’이 빠졌거나 그 줄의 등록·환불 수가 실제와 다릅니다.</div>`:'')
+      +`<details class="note" style="margin-top:6px"${first?' open':''}><summary style="cursor:pointer">
+      전일값 누적 근거 — 저장된 ${_ud.length}일 (${_ud[0].slice(5).replace('-','/')} ~ ${_ud[_ud.length-1].slice(5).replace('-','/')}) · 전일등록 ${T.전일등록}${brk.length?` · <span style="color:var(--red)">불일치 ${brk.length}일</span>`:' · 불일치 없음'}</summary>
+      <div style="margin-top:8px;line-height:1.8;font-variant-numeric:tabular-nums">${li}</div>
+      <div style="margin-top:8px">‘누적’은 증감을 처음부터 더한 값, ‘저장본’은 그날 앱이 기록한 등록인원입니다.
+        날짜가 아예 빠져 있으면 그날 ‘현황 저장’을 안 누른 것입니다.</div></details>`;
+  }
+  // 이미 등록돼 있던 사람(접수대장 선금 칸에 이전 날짜) — 금일등록에서 뺀 건을 반드시 보여준다.
+  const _ar=WINR.기등록||[];
+  const _already = _ar.length
+    ? `<div class="note" style="background:var(--gold-soft);border:1px solid rgba(169,120,27,.35);border-radius:11px;padding:10px 13px;color:var(--gold)">
+        접수대장에 이미 등록일이 있어 <b>금일등록에서 제외</b>한 ${_ar.length}건 — ${_ar.join(' · ')}</div>` : '';
+  $R.getElementById('winWarn').innerHTML = (WINR.noPrev
+    ? `<div class="note" style="color:var(--red)">전일 저장본이 없어 전일등록을 0으로 잡았습니다. 매일 <b>현황 저장</b>을 눌러야 다음날로 이어집니다.</div>` : '')
+    + _already + _basis;
 
   // 통계 타일
   const tile=(lab,val,sub,cls)=>`<div class="stat ${cls||''}"><div class="v">${val}</div><div class="l">${lab}${sub?` · ${sub}`:''}</div></div>`;
