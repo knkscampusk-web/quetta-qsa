@@ -19,6 +19,11 @@ export async function mount(el, ctx) {
   const name = user.displayName || user.email.split("@")[0];
 
   el.innerHTML = `
+    <header class="qsa-hero">
+      <b class="qsa-hero-mark">QSA</b>
+      <span class="qsa-full"><em>Q</em>UETTA <em>S</em>mart <em>A</em>dmin</span>
+    </header>
+
     <section class="card">
       <div class="card-head dark"><h2></h2></div>
       <div class="card-body">
