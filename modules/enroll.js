@@ -13,7 +13,7 @@ const SEASONS = [
   { v: "정규", label: "정규시즌" },
   { v: "반수", label: "반수시즌" },
   { v: "윈터", label: "윈터스쿨" },
-  { v: "시즌제로", label: "시즌제로", route: "#enroll-zero" },   // 별도 화면(enroll-zero.js)
+  { v: "시즌제로", label: "시즌제로" },
 ];
 const LAST_KEY = "qsaReg_lastSeason";
 
@@ -123,7 +123,7 @@ export async function mount(el, ctx) {
   }
   let last = "정규";
   try { last = localStorage.getItem(LAST_KEY) || "정규"; } catch (e) { /* 저장 공간 사용 불가 */ }
-  if (!SEASONS.some((s) => s.v === last && !s.route)) last = "정규";
+  if (!SEASONS.some((s) => s.v === last)) last = "정규";
   sel.value = last;
   sel.disabled = true;
   el.append(filter);
@@ -156,10 +156,6 @@ export async function mount(el, ctx) {
       sel.disabled = false;
     }
   }
-  sel.addEventListener("change", () => {
-    const r = SEASONS.find((x) => x.v === sel.value)?.route;
-    if (r) { location.hash = r; return; }
-    enter(sel.value);
-  });
+  sel.addEventListener("change", () => enter(sel.value));
   await enter(last);
 }
