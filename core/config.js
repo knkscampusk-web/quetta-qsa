@@ -68,6 +68,7 @@ export const menu = [
   { id: "home",        label: "홈",        icon: "house",              ready: true,  loader: () => import("../modules/home.js") },
   { group: "인원관리" },
   { id: "enroll",        label: "등록현황",        icon: "clipboard-list", ready: true, loader: () => import("../modules/enroll.js") },
+  { id: "enroll-zero",   label: "등록현황 · 시즌제로", icon: "clipboard-list", ready: true, hidden: true, perm: "enroll", loader: () => import("../modules/enroll-zero.js") },
   { id: "enroll-import", label: "등록현황 데이터 가져오기", icon: "download-cloud", ready: true, hidden: true, perm: "enroll", loader: () => import("../modules/enroll-import.js") },
   { id: "class-assign", label: "반배정",    icon: "shuffle",         ready: true, loader: () => import("../modules/class-assign.js") },
   { id: "transfer",    label: "전입신고",  icon: "home",               ready: false },
