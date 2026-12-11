@@ -12,7 +12,7 @@
 
 export const CSS = ":host{\n  /* QUETTA 브랜드 정값 */\n  --bg:#F8F7F7; --panel:#ffffff; --panel2:#F1EFEF; --line:#E5E2E3;\n  --ink:#231F20; --muted:#6F696B;\n  --teal:#00B2BE; --teal-d:#0497A2;            /* 600 = hover */\n  --teal-soft:#ECFAFB; --teal-ink:#115E66;     /* 50 / 800 */\n  --peri:#7E8CC6; --peri-soft:#EFF1FA; --peri-ink:#434E89;\n  --gold:#9A6F12; --gold-soft:#F8F1E2; --green:#1f9b56; --red:#CF4D4D;\n  --dark:#231F20;\n  --gradient-brand:linear-gradient(135deg,#00B2BE 0%,#7E8CC6 100%);\n  --shadow:0 1px 2px rgba(35,31,32,.05), 0 10px 28px rgba(35,31,32,.08);\n  --shadow-sm:0 1px 2px rgba(35,31,32,.06);\n  --shadow-brand:0 8px 28px rgba(0,178,190,.32);\n  --radius-md:12px; --radius-lg:16px; --radius-2xl:28px;\n}\n*{box-sizing:border-box}\n:host{margin:0;padding:0}\n:host{\n  font-family:'Pretendard',system-ui,sans-serif;\n  background:\n    radial-gradient(720px 720px at 80% 8%, rgba(0,178,190,.48), transparent 62%),\n    radial-gradient(760px 760px at 18% 92%, rgba(126,140,198,.54), transparent 64%),\n    radial-gradient(900px 620px at 45% 50%, rgba(126,140,198,.16), transparent 70%),\n    #ffffff;\n  background-attachment:fixed;\n  color:var(--ink); font-size:16px; line-height:1.5; min-height:100vh;\n  position:relative;\n}\n/* 필름 그레인 — 고운 입자가 전면에 촘촘하게. opacity로 강도 조절(.0~1) */\n:host::before{\n  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;\n  opacity:.45; mix-blend-mode:multiply;\n  background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.9'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\");\n}\n#app, #gate{position:relative; z-index:1}\nh1,h2,h3{margin:0}\nbutton{font-family:inherit;cursor:pointer}\n.mono{font-variant-numeric:tabular-nums}\n\n/* ===== Gate ===== */\n#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;\n  background:radial-gradient(820px 460px at 50% -5%, rgba(0,178,190,.16), transparent 60%), var(--bg)}\n.gate-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:40px 34px;width:344px;box-shadow:var(--shadow);text-align:center}\n.gate-card .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.2em;color:var(--teal);font-size:14px}\n.gate-card h2{font-size:23px;margin:12px 0 4px;letter-spacing:-.01em}\n.gate-card p{color:var(--muted);font-size:14.5px;margin:0 0 24px}\n.gate-card input{width:100%;padding:13px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:17px;text-align:center;letter-spacing:.12em}\n.gate-card input:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(0,178,190,.13)}\n.gate-card button{width:100%;margin-top:14px;padding:13px;border-radius:12px;border:0;background:var(--gradient-brand);color:#fff;font-weight:700;font-size:16px;box-shadow:var(--shadow-brand);transition:.18s cubic-bezier(0.22,1,0.36,1)}\n.gate-card button:hover{transform:translateY(-1px);filter:brightness(1.04)}\n.gate-card button:active{transform:translateY(0)}\n.gate-card button:hover{background:var(--teal-d)}\n.gate-card .err{color:var(--red);font-size:14px;min-height:16px;margin-top:10px}\n.gate-card .small{font-size:13px;color:var(--muted);margin-top:20px}\n.gate-card .small a{color:var(--teal);cursor:pointer;font-weight:600}\n\n/* ===== Shell ===== */\nheader{display:flex;align-items:center;gap:18px;padding:0 26px;height:62px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.62);backdrop-filter:blur(10px);position:sticky;top:0;z-index:20}\nheader .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.14em;font-size:16px}\nheader .brand b{color:var(--teal)}\nheader .sub{color:var(--muted);font-size:14px;border-left:1px solid var(--line);padding-left:16px}\nheader .spacer{flex:1}\nheader .who{font-size:14px;color:var(--muted)}\nheader .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:middle;box-shadow:0 0 0 3px rgba(31,155,86,.16)}\nheader .dot.off{background:var(--gold);box-shadow:0 0 0 3px rgba(169,120,27,.16)}\n\nnav{display:flex;gap:2px;padding:0 22px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.32);backdrop-filter:blur(10px);position:sticky;top:62px;z-index:19}\nnav button{display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:var(--muted);padding:13px 16px;font-size:15.5px;font-weight:600;border-bottom:2px solid transparent;transition:.12s}\nnav button svg{width:18px;height:18px}\nnav button.active{color:var(--teal-ink);border-bottom:2px solid var(--teal)}\nnav button:hover:not(.active){color:var(--ink)}\n\nmain{padding:26px 26px 60px;max-width:1280px;margin:0 auto}\n.tab{display:none} .tab.active{display:block;animation:fade .25s ease}\n@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}\n\n/* ===== Cards / controls ===== */\n.card{\n  background:linear-gradient(135deg, rgba(255,255,255,.62), rgba(255,255,255,.38));\n  backdrop-filter:blur(18px) saturate(1.6);\n  -webkit-backdrop-filter:blur(18px) saturate(1.6);\n  border:1px solid rgba(255,255,255,.55);\n  border-radius:16px;padding:22px 24px;margin-bottom:18px;\n  box-shadow:0 8px 32px rgba(35,31,32,.10), inset 0 1px 0 rgba(255,255,255,.65), inset 0 0 0 1px rgba(255,255,255,.12);\n  position:relative;overflow:hidden;\n}\n.card::before{\n  content:\"\";position:absolute;inset:0;pointer-events:none;border-radius:inherit;\n  background:linear-gradient(135deg, rgba(255,255,255,.35) 0%, rgba(255,255,255,0) 42%);\n}\n.card>*{position:relative}\n.card h3{font-size:16.5px;letter-spacing:-.01em;margin-bottom:4px;display:flex;align-items:center;gap:8px}\n.pin{display:inline-block;width:3px;height:16px;border-radius:2px;background:var(--teal);vertical-align:-3px;margin-right:4px}\n.card .desc{color:var(--muted);font-size:14.5px;margin-bottom:16px}\n.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end}\n.field{display:flex;flex-direction:column;gap:6px}\n.field label{font-size:14px;color:var(--muted);font-weight:500}\n.field input,.field select{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15.5px;transition:.12s}\n.field input:focus,.field select:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,178,190,.12)}\n.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:15px;font-weight:600;transition:.12s;box-shadow:var(--shadow-sm)}\n.btn:hover{border-color:var(--teal);color:var(--teal-ink)}\n.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal);box-shadow:0 6px 14px rgba(0,178,190,.24)}\n.btn.pri:hover{background:var(--teal-d);color:#fff}\n.btn.ghost{background:none;box-shadow:none}\n.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}\n\n.drop{border:1.5px dashed var(--line);border-radius:13px;padding:20px;text-align:center;color:var(--muted);font-size:15px;background:var(--panel2);transition:.15s;cursor:pointer}\n.drop:hover{border-color:var(--teal)}\n.drop.ok{border-color:var(--teal);border-style:solid;color:var(--ink);background:var(--teal-soft)}\n.drop.drag{border-color:var(--teal);background:rgba(0,178,190,.09)}\n.drop b{color:var(--ink)} .drop .fn{color:var(--teal-ink);font-weight:600}\n.uploads{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}\n@media(max-width:880px){.uploads{grid-template-columns:1fr}}\n.statusrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}\n.stled{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;color:var(--muted);background:var(--panel2)}\n.stled i{width:9px;height:9px;border-radius:50%;background:#cfd4dd;transition:.2s;box-shadow:0 0 0 3px transparent}\n.stled.on{color:var(--ink);border-color:var(--teal);background:var(--teal-soft)}\n.stled.on i{background:var(--teal);box-shadow:0 0 0 3px rgba(0,178,190,.18)}\n\n/* ===== Hero (eyebrow + display title + gradient panel) ===== */\n.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-bottom:18px;align-items:stretch}\n@media(max-width:880px){.hero{grid-template-columns:1fr}}\n.hero-left{display:flex;flex-direction:column;justify-content:center;padding:8px 4px}\n.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal-ink);font-weight:700;margin-bottom:12px}\n.hero-title{font-size:40px;font-weight:800;letter-spacing:-.025em;line-height:1.08;color:var(--ink)}\n.hero-title .grad{background:var(--gradient-brand);-webkit-background-clip:text;background-clip:text;color:transparent}\n.hero-sub{color:var(--muted);font-size:15px;margin-top:14px}\n.hero-sub .tag{vertical-align:1px}\n.hero-panel{position:relative;overflow:hidden;border-radius:var(--radius-2xl);background:var(--gradient-brand);color:#fff;padding:28px 30px;box-shadow:var(--shadow-brand);display:flex;flex-direction:column;justify-content:center;min-height:168px}\n.hero-panel-label{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.9}\n.hero-panel-main{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:52px;line-height:1;margin-top:8px;letter-spacing:-.02em}\n.hero-panel-main .unit{font-family:'Pretendard',sans-serif;font-size:18px;font-weight:600;margin-left:8px;opacity:.92}\n.hero-duo{display:flex;align-items:flex-end;gap:22px;margin-top:10px;position:relative;z-index:1}\n.hero-stat{display:flex;flex-direction:column}\n.hero-num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:48px;line-height:1;letter-spacing:-.02em}\n.hero-lab{font-size:13px;font-weight:600;opacity:.9;margin-top:6px;letter-spacing:.02em}\n.hero-div{width:1px;align-self:stretch;background:rgba(255,255,255,.28);margin:2px 0}\n.hero-panel-row{display:flex;gap:26px;margin-top:18px;position:relative;z-index:1}\n.hero-panel-row .hp{font-size:13px;opacity:.92}\n.hero-panel-row .hp b{display:block;font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;margin-top:2px;letter-spacing:-.01em}\n.hero-mark{position:absolute;right:-58px;bottom:-72px;width:210px;height:210px;border-radius:50%;border:42px solid rgba(255,255,255,.13);pointer-events:none}\n.hero-panel-label.big{font-size:19px;letter-spacing:.04em;text-transform:none;opacity:1}\n.hero-ghost{position:absolute;right:22px;top:50%;transform:translateY(-50%);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:92px;line-height:.9;color:rgba(255,255,255,.204);letter-spacing:-.03em;pointer-events:none;z-index:0}\n@media(max-width:880px){.hero-ghost{font-size:68px;right:14px}}\n/* ===== Stat tiles ===== */\n.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:18px}\n@media(max-width:880px){.stats{grid-template-columns:repeat(2,1fr)}}\n.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 18px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}\n.stat::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line)}\n.stat .v{font-family:'Space Grotesk',sans-serif;font-size:31px;font-weight:700;letter-spacing:-.02em}\n.stat .l{font-size:13.5px;color:var(--muted);margin-top:2px}\n.stat.t::before{background:var(--teal)} .stat.t .v{color:var(--teal-ink)}\n.stat.g::before{background:var(--green)} .stat.g .v{color:var(--green)}\n.stat.y::before{background:var(--gold)} .stat.y .v{color:var(--gold)}\n.stat.r::before{background:var(--red)} .stat.r .v{color:var(--red)}\n\n/* ===== Table ===== */\ntable{width:100%;border-collapse:collapse;font-size:15px}\nth,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}\nth:first-child,td:first-child{text-align:left}\nthead th{background:var(--teal-soft);color:var(--teal-ink);font-weight:700;font-size:13.5px;letter-spacing:.02em;position:sticky;top:0}\ntbody tr:hover{background:var(--panel2)}\ntr.sub td{background:var(--gold-soft);font-weight:700;color:var(--gold)}\ntr.tot td{background:var(--teal-soft);font-weight:700;color:var(--teal-ink)}\n.pos{color:var(--green);font-weight:600} .neg{color:var(--red);font-weight:600}\n.tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:13px;font-weight:600;border:1px solid var(--line);color:var(--muted)}\n.tag.pre{border-color:rgba(169,120,27,.4);color:var(--gold);background:var(--gold-soft)}\n.tag.post{border-color:rgba(0,178,190,.4);color:var(--teal-ink);background:var(--teal-soft)}\n.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px;max-height:520px;background:#fff}\n/* raw 출력 표: 21열 — 카드 폭 넓히고 글씨 축소, 셀 줄바꿈 금지 */\n#tab-raw .card{width:calc(100vw - 48px);max-width:none;margin-left:calc(50% - 50vw + 24px)}\n#rawTable{font-size:12px}\n#rawTable th,#rawTable td{white-space:nowrap;padding:8px 10px}\n#rawTable thead th{font-size:11.5px}\n@media(max-width:880px){#tab-raw .card{width:auto;margin-left:0}}\n\n/* 윈터 표 — 11열이 평평해 눈이 미끄러진다. 묶음 경계선 + 소계 강조로 끊어준다. */\ntable.winTbl tr.sum td{background:rgba(0,178,190,.045);border-top:1.5px solid rgba(0,178,190,.45);font-weight:700;color:var(--ink)}\ntable.winTbl th.grp,table.winTbl td.grp{border-left:1px solid var(--line)}\ntable.winTbl thead tr.grphead th{font-size:11.5px;letter-spacing:.06em;color:var(--muted);\n  font-weight:700;padding-top:9px;padding-bottom:5px;background:transparent}\ntable.winTbl thead tr.grphead th.grp{border-left:1px solid var(--line)}\n\n.warn{background:#fdf0f0;border:1px solid rgba(207,71,71,.32);color:#a23535;border-radius:11px;padding:12px 14px;font-size:14.5px;margin-bottom:14px}\n.note{color:var(--muted);font-size:14px;margin-top:8px}\n.pill{font-size:13px;padding:3px 9px;border-radius:20px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}\n.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--teal);color:#fff;font-weight:700;padding:12px 24px;border-radius:30px;font-size:15px;box-shadow:0 10px 30px rgba(0,178,190,.35);opacity:0;pointer-events:none;transition:.25s;z-index:60}\n.toast.show{opacity:1}\n.hl{color:var(--teal-ink)}\ncode{background:var(--teal-soft);border:1px solid rgba(0,178,190,.22);padding:1px 6px;border-radius:6px;font-size:14px;color:var(--teal-ink)}\n/* 설정 FAB (우하단 고정, 솔리드 teal) */\n.fab{position:fixed;right:24px;bottom:24px;z-index:55;width:52px;height:52px;border-radius:50%;\n  border:0;background:var(--teal);color:#fff;box-shadow:var(--shadow);cursor:pointer;\n  display:flex;align-items:center;justify-content:center;transition:.18s cubic-bezier(0.22,1,0.36,1)}\n.fab:hover{background:var(--teal-d);transform:translateY(-2px);box-shadow:0 10px 24px rgba(35,31,32,.18)}\n.fab:active{transform:translateY(0)}\n.fab svg{width:24px;height:24px}\n.backbtn{display:inline-flex;align-items:center;gap:6px;margin-bottom:16px;background:none;border:0;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer}\n.backbtn:hover{color:var(--teal-ink)}";
 
-export const MARKUP = "<!-- ============ GATE ============ -->\n<div id=\"gate\">\n  <div class=\"gate-card\">\n    <div class=\"logo\">GOOD BETTER BEST</div>\n    <h2>일일 등록 보고</h2>\n    <p>강남대성기숙 QUETTA · 행정실</p>\n\n    <div id=\"gateRole\">\n      <button id=\"roleViewer\" style=\"background:var(--panel2);color:var(--teal-ink);box-shadow:none;border:1px solid var(--line)\">뷰어로 보기</button>\n      <button id=\"roleStaff\">실무 로그인</button>\n    </div>\n\n    <div id=\"gatePwStep\" style=\"display:none\">\n      <input id=\"gatePw\" type=\"password\" placeholder=\"팀 비밀번호\" autocomplete=\"off\" />\n      <button id=\"gateBtn\">입장</button>\n      <div class=\"small\"><a id=\"roleBack\">← 뒤로</a></div>\n    </div>\n\n    <div id=\"gateSeasonStep\" style=\"display:none\">\n      <p style=\"margin:0 0 16px\">어느 시즌으로 들어갈까요?</p>\n      <button class=\"seasonPick\" data-season=\"정규\">정규</button>\n      <button class=\"seasonPick\" data-season=\"반수\" style=\"background:var(--panel2);color:var(--teal-ink);box-shadow:none;border:1px solid var(--line)\">반수</button>\n      <button class=\"seasonPick\" data-season=\"윈터\" style=\"background:var(--panel2);color:var(--teal-ink);box-shadow:none;border:1px solid var(--line)\">윈터</button>\n    </div>\n\n    <div class=\"err\" id=\"gateErr\"></div>\n    <div class=\"small\">\n      처음이세요? <a id=\"setupLink\">초기 설정(Firebase·비번)</a>\n    </div>\n  </div>\n</div>\n\n<!-- ============ APP ============ -->\n<div id=\"app\" style=\"display:none\">\n<header>\n  <div class=\"brand\"><b>QUETTA</b> 등록보고</div>\n  <div class=\"sub\">매일 경영지원 자료 → 등록파일 raw 행 산출</div>\n  <div class=\"spacer\"></div>\n  <div class=\"who\"><span class=\"tag pre\" id=\"seasonBadge\">정규시즌</span>\n    <a id=\"seasonChange\" style=\"color:var(--teal);cursor:pointer;font-weight:600;margin:0 12px 0 8px\">시즌 변경</a>\n    <span class=\"dot\" id=\"connDot\"></span><span id=\"connTxt\">연결 확인 중…</span></div>\n</header>\n\n<nav>\n  <button data-tab=\"input\" class=\"active\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>일일명단 입력</button>\n  <button data-tab=\"dash\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\"/></svg>대시보드</button>\n  <button data-tab=\"hist\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v5h5\"/><path d=\"M3.05 13A9 9 0 1 0 6 5.3L3 8\"/><path d=\"M12 7v5l4 2\"/></svg>지난 등록 보기</button>\n  <button data-tab=\"set\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12\"/></svg>설정</button>\n</nav>\n\n<main>\n\n<!-- ===== 입력 ===== -->\n<section class=\"tab active\" id=\"tab-input\">\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 기준 날짜 & 시즌</h3>\n    <div class=\"desc\">개강일 설정값과 비교해 <b>개강 전(전형·계열 단위)</b> / <b>개강 후(반 단위)</b>로 자동 분기합니다.</div>\n    <div class=\"row\">\n      <div class=\"field\"><label>기준 날짜</label><input type=\"date\" id=\"baseDate\"></div>\n      <div class=\"field\"><label>시즌</label>\n        <select id=\"season\" disabled title=\"시즌은 입장 화면에서 선택합니다\"><option value=\"정규\">정규</option><option value=\"반수\">반수</option><option value=\"윈터\">윈터</option></select>\n      </div>\n      <div class=\"field\"><label>작성자</label><input id=\"writer\" placeholder=\"이름\"></div>\n      <div class=\"field\"><label>현재 구분</label><div id=\"splitTag\" style=\"padding-top:6px\"></div></div>\n    </div>\n  </div>\n\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 자료 불러오기</h3>\n    <div class=\"desc\">아래 버튼으로 자료를 불러오면 상태등이 켜집니다. 마지막에 <b>학생명단으로 등록잡기</b>를 누르세요.</div>\n    <div class=\"statusrow\" id=\"loadStatus\">\n      <span class=\"stled\" data-k=\"sb\"><i></i> 경영지원 일일명단</span>\n      <span class=\"stled\" data-k=\"master\"><i></i> 마스터·접수현황</span>\n      <span class=\"stled\" data-k=\"roster\"><i></i> 학생명단</span>\n      <span class=\"stled\" data-k=\"refund\"><i></i> 환불</span>\n    </div>\n    <div class=\"row\" style=\"margin-top:16px\">\n      <button class=\"btn\" id=\"sbDailyBtn\">경영지원에서 일일명단 불러오기</button>\n      <button class=\"btn\" id=\"gsLoadBtn\">구글시트에서 마스터·접수현황 불러오기</button>\n      <button class=\"btn\" id=\"writebackBtn\" data-season-only=\"정규,반수\">학생명단에 재등록일 기입</button>\n      <button class=\"btn\" id=\"refundBtn\" data-season-only=\"정규,반수\">환불자 이동</button>\n      <button class=\"btn\" id=\"winRegBtn2\" data-season-only=\"윈터\">접수대장에 등록 기입</button>\n      <button class=\"btn\" id=\"winRefBtn2\" data-season-only=\"윈터\">접수대장에 환불 기입</button>\n      <button class=\"btn pri\" id=\"rosterBtn\">학생명단으로 등록잡기</button>\n      <span class=\"note\" id=\"inputNote\">권장: 자료 불러온 뒤 <b>학생명단으로 등록잡기</b> — 편성·재등록·미납을 한 번에 계산합니다.</span>\n    </div>\n    <div class=\"note\" id=\"gsNote\" style=\"margin-top:8px\"></div>\n\n    <div id=\"winWbPanel\" style=\"display:none;margin-top:16px\">\n      <div class=\"card\" style=\"margin-bottom:0\">\n        <h3 style=\"justify-content:space-between\">\n          <span><span class=\"pin\"></span> <span id=\"winWbTitle\">접수대장 기입 미리보기</span></span>\n          <span class=\"note\" id=\"winWbSummary\"></span>\n        </h3>\n        <div class=\"desc\">경영지원 그날 명단을 접수대장에서 수험번호로 찾아 기입합니다.\n          <b>선금</b>→B열, <b>완납</b>→B·C열, <b>잔금</b>→C열, <b>환불</b>→D열+E열 ‘ㅇ’.\n          이미 값이 있는 칸은 건너뜁니다 — 덮어쓰지 않습니다.</div>\n        <div class=\"tablewrap\" style=\"max-height:380px\"><table id=\"winWbTable\"></table></div>\n        <div class=\"row\" style=\"margin-top:12px\">\n          <button class=\"btn pri\" id=\"winWbApplyBtn\" disabled>접수대장에 기입 실행</button>\n          <button class=\"btn\" id=\"winWbCancelBtn\">닫기</button>\n          <span class=\"note\" id=\"winWbApplyNote\" style=\"white-space:pre-wrap\"></span>\n        </div>\n      </div>\n    </div>\n\n    <div id=\"wbPanel\" style=\"display:none;margin-top:16px\">\n      <div class=\"card\" style=\"margin-bottom:0\">\n        <h3 style=\"justify-content:space-between\">\n          <span><span class=\"pin\"></span> 재등록일 기입 미리보기</span>\n          <span class=\"note\" id=\"wbSummary\"></span>\n        </h3>\n        <div class=\"desc\">경영지원 그날 결제자를 학생명단에서 찾아, <b>정규월 칸이 빈 학생만</b> 기입합니다. 아래를 확인하고 실행하세요. (이미 값이 있으면 건너뜀 — 덮어쓰지 않음)</div>\n        <div class=\"tablewrap\" style=\"max-height:380px\"><table id=\"wbTable\"></table></div>\n        <div class=\"row\" style=\"margin-top:12px\">\n          <button class=\"btn pri\" id=\"wbApplyBtn\" disabled>학생명단에 기입 실행</button>\n          <button class=\"btn\" id=\"wbCancelBtn\">닫기</button>\n          <span class=\"note\" id=\"wbApplyNote\"></span>\n        </div>\n      </div>\n    </div>\n\n  </div>\n</section>\n\n<!-- ===== 대시보드 ===== -->\n<section class=\"tab\" id=\"tab-dash\">\n  <div class=\"card\" id=\"dashEmpty\">\n    <h3><span class=\"pin\"></span> 일일 등록 현황</h3>\n    <div class=\"desc\">아직 처리된 자료가 없어요. <b>일일명단 입력</b> 탭에서 자료를 올리고 처리하면 여기 결과가 나옵니다.</div>\n  </div>\n\n  <div id=\"winHero\" class=\"hero\" style=\"display:none\">\n    <div class=\"hero-panel\" id=\"winHero1\">\n      <div class=\"hero-panel-label\">TODAY</div>\n      <div class=\"hero-duo\">\n        <div class=\"hero-stat\"><span class=\"hero-num\" id=\"winHero1Reg\">0</span><span class=\"hero-lab\">등록</span></div>\n        <div class=\"hero-div\"></div>\n        <div class=\"hero-stat\"><span class=\"hero-num\" id=\"winHero1Ref\">0</span><span class=\"hero-lab\">환불</span></div>\n      </div>\n      <div class=\"hero-panel-row\" id=\"winHero1Mini\"></div>\n      <span class=\"hero-ghost\">고1</span>\n      <span class=\"hero-mark\"></span>\n    </div>\n    <div class=\"hero-panel\" id=\"winHero2\">\n      <div class=\"hero-panel-label\">TODAY</div>\n      <div class=\"hero-duo\">\n        <div class=\"hero-stat\"><span class=\"hero-num\" id=\"winHero2Reg\">0</span><span class=\"hero-lab\">등록</span></div>\n        <div class=\"hero-div\"></div>\n        <div class=\"hero-stat\"><span class=\"hero-num\" id=\"winHero2Ref\">0</span><span class=\"hero-lab\">환불</span></div>\n      </div>\n      <div class=\"hero-panel-row\" id=\"winHero2Mini\"></div>\n      <span class=\"hero-ghost\">고2</span>\n      <span class=\"hero-mark\"></span>\n    </div>\n  </div>\n\n  <div class=\"stats\" id=\"winTiles\" style=\"display:none\"></div>\n\n  <div class=\"card\" id=\"winDash\" style=\"display:none\">\n    <h3 style=\"justify-content:space-between\">\n      <span><span class=\"pin\"></span> 윈터 등록현황</span>\n      <span class=\"note\" id=\"winDashNote\"></span>\n    </h3>\n    <div class=\"desc\">접수는 접수대장, 등록·환불·완납은 경영지원 일일명단 기준입니다. 성별은 수험번호로 접수대장과 맞춥니다.</div>\n    <div id=\"winWarn\"></div>\n    <div id=\"winDashTable\" style=\"margin-top:12px\"></div>\n\n    <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin:18px 0 6px;display:flex;justify-content:space-between;align-items:center\">\n      <span>오늘 등록·환불 요약 (일자별등록 시트용)</span>\n      <button class=\"btn\" id=\"winReportCopyBtn\">한 줄 복사</button>\n    </div>\n    <div class=\"desc\">2027일자별등록 시트에 붙여넣는 한 줄입니다. 학년 구분 없이 합계이고,\n      <b>복사는 금일등록·금일환불 2칸만</b> — 전일등록·등록인원은 시트 수식입니다.</div>\n    <div class=\"tablewrap\"><table id=\"winReportTable\"></table></div>\n\n    <div class=\"row\" style=\"margin-top:14px\">\n      <button class=\"btn pri\" id=\"winDashWriteBtn\">등록대장에 기입</button>\n      <button class=\"btn\" id=\"winSaveBtn\">현황 저장(공유)</button>\n      <button class=\"btn\" id=\"winPrevBtn\">전일 불러오기</button>\n      <span class=\"note\" id=\"winDashOut\" style=\"white-space:pre-wrap\"></span>\n    </div>\n\n    <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin:18px 0 6px\">시즌제로 가용 정원</div>\n    <div class=\"desc\">총 기숙사 정원 − 윈터 등록인원. 설정에서 기숙사 정원을 넣어야 계산됩니다.</div>\n    <div class=\"tablewrap\"><table id=\"winZeroTable\"></table></div>\n  </div>\n\n  <div id=\"dashContent\" style=\"display:none\">\n    <div class=\"hero\">\n      <div class=\"hero-left\">\n        <div class=\"eyebrow\">DAILY ENROLLMENT REPORT</div>\n        <h1 class=\"hero-title\" id=\"heroTitle\"></h1>\n        <div class=\"hero-sub\" id=\"heroSub\"></div>\n      </div>\n      <div class=\"hero-panel\">\n        <div class=\"hero-panel-label\">TODAY · 금일 현황</div>\n        <div class=\"hero-duo\">\n          <div class=\"hero-stat\"><span class=\"hero-num\" id=\"heroNew\">0</span><span class=\"hero-lab\">신규</span></div>\n          <div class=\"hero-div\"></div>\n          <div class=\"hero-stat\"><span class=\"hero-num\" id=\"heroOut\">0</span><span class=\"hero-lab\">퇴소</span></div>\n        </div>\n        <div class=\"hero-panel-row\" id=\"heroMini\"></div>\n        <span class=\"hero-mark\"></span>\n      </div>\n    </div>\n    <div class=\"stats\" id=\"statTiles\"></div>\n\n    <div class=\"card\" id=\"reportCard\">\n      <h3 style=\"justify-content:space-between\">\n        <span><span class=\"pin\"></span> 오늘 신규·퇴소 요약</span>\n        <button class=\"btn\" id=\"reportCopyBtn\">한 줄 복사</button>\n      </h3>\n      <div class=\"desc\">일자별누적(원장님) 시트에 붙여넣는 한 줄입니다. 등록인원 = 전일등록 + 금일등록 + 금일환불. <b>복사는 금일등록·금일환불 2칸만</b> (전일등록·등록인원은 시트 수식).</div>\n      <div class=\"tablewrap\"><table id=\"reportTable\"></table></div>\n      <div class=\"note\" id=\"reportNote\"></div>\n    </div>\n    <div class=\"card\">\n      <h3 style=\"justify-content:space-between\">\n        <span><span class=\"pin\"></span> <span id=\"dashTitle\"></span></span>\n        <span>\n          <button class=\"btn\" id=\"enrollBtn\">개강후 시트 기입</button>\n          <button class=\"btn\" id=\"saveBtn\">현황 저장(공유)</button>\n          <button class=\"btn\" id=\"loadPrevBtn\">전일 불러오기</button>\n        </span>\n      </h3>\n      <div class=\"desc\" id=\"dashMeta\"></div>\n      <div id=\"warnBox\"></div>\n      <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin-bottom:6px\">① 편성현황 (신규 − 퇴소)</div>\n      <div class=\"tablewrap\"><table id=\"dashTable\"></table></div>\n      <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin:18px 0 6px\">② 재등록 (등록 − 미등록)</div>\n      <div class=\"tablewrap\"><table id=\"dashTable2\"></table></div>\n      <div class=\"note\">편성계 = 전일편성 + 신규 − 퇴소 · 등록계 = 전일등록 + 재등록 − 환불 · 미납 = 편성계 − 등록계. 전일값은 ‘현황 저장’ 시 다음날로 이어집니다.</div>\n\n      <div id=\"enPanel\" style=\"display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px\">\n        <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;justify-content:space-between\">\n          <span>개강후 블록 기입 미리보기</span><span class=\"note\" id=\"enSummary\"></span>\n        </div>\n        <div class=\"tablewrap\" style=\"max-height:360px\"><table id=\"enTable\"></table></div>\n        <div class=\"row\" style=\"margin-top:12px;align-items:center\">\n          <label style=\"display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink)\">\n            <input type=\"checkbox\" id=\"enResetPrevReg\"> 전일등록(O열) 0으로 리셋\n          </label>\n          <span class=\"note\" style=\"margin:0\">집계월이 바뀐 첫 기입에만 켜세요. 편성 전일값은 그대로 이월됩니다.</span>\n        </div>\n        <div class=\"row\" style=\"margin-top:12px\">\n          <button class=\"btn pri\" id=\"enApplyBtn\">2026정규에 기입 실행</button>\n          <button class=\"btn\" id=\"enCancelBtn\">닫기</button>\n          <span class=\"note\" id=\"enApplyNote\"></span>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"card\" id=\"receiptCard\" style=\"display:none\">\n      <h3><span class=\"pin\"></span> 접수 현황 (개강후 간헐 접수)</h3>\n      <div class=\"desc\">접수대장에서 오늘 날짜 접수를 전형별로 집계했어요. <b>유시험 합격만 수기 입력</b> 후 대시보드의 <b>개강후 시트 기입</b>을 누르면 접수 블록까지 함께 반영됩니다.</div>\n      <div class=\"tablewrap\"><table id=\"receiptTable\"></table></div>\n      <div class=\"row\" style=\"margin-top:10px;align-items:center;gap:10px\">\n        <label class=\"note\" style=\"font-weight:700;color:var(--ink)\">유시험 합격(수기)</label>\n        <input id=\"usiHab\" type=\"number\" min=\"0\" placeholder=\"0\" style=\"width:110px\">\n        <span class=\"note\">유시험 접수=합격이 아니므로 합격 인원을 직접 입력하세요. (나머지 전형은 접수=합격 자동)</span>\n      </div>\n    </div>\n\n    <div class=\"card\" id=\"jangCard\" style=\"display:none\">\n      <h3><span class=\"pin\"></span> 장학생 현황 (오늘)</h3>\n      <div class=\"desc\">오늘 장학 접수·등록·환불을 종류별로 집계했어요. 개강후 시트 기입 시 장학 블록에 함께 반영됩니다.</div>\n      <div class=\"tablewrap\"><table id=\"jangTable\"></table></div>\n    </div>\n\n    <div class=\"card\">\n      <h3 style=\"justify-content:space-between\">\n        <span><span class=\"pin\"></span> 경영지원 현황 대조</span>\n        <button class=\"btn\" id=\"verifyBtn\">불러와 대조</button>\n      </h3>\n      <div class=\"desc\">경영지원 등록관리 앱(Supabase)의 같은 날짜 합계와 자동 비교합니다. 읽기 전용이라 그쪽 데이터는 바뀌지 않아요.</div>\n      <div id=\"verifyBox\"><div class=\"note\">‘불러와 대조’를 누르면 경영지원 앱 값을 읽어와 비교합니다.</div></div>\n    </div>\n  </div>\n</section>\n<section class=\"tab\" id=\"tab-hist\">\n  <div class=\"card\" id=\"histList\">\n    <h3><span class=\"pin\"></span> 지난 등록 보기</h3>\n    <div class=\"desc\">날짜를 골라 그날의 등록 현황을 봅니다 (선택일까지 누적 반영). <b>raw 로그 파일은 설정 탭에서 올려주세요.</b></div>\n    <div class=\"row\" style=\"margin-top:14px;align-items:center\">\n      <div class=\"field\" style=\"min-width:220px\"><label>날짜 선택</label>\n        <select id=\"histDate\" disabled><option>설정 탭에서 raw 로그를 먼저 올리세요</option></select>\n      </div>\n      <button class=\"btn pri\" id=\"histViewBtn\" disabled>이 날짜 현황 보기</button>\n      <button class=\"btn\" id=\"histReloadBtn\" title=\"다른 사람이 과거 날짜를 수정한 경우에만 사용\">전체 새로고침</button>\n      <span class=\"note\" id=\"histNote\"></span>\n    </div>\n  </div>\n  <div id=\"histView\" style=\"display:none\">\n    <button class=\"backbtn\" id=\"histBack\">← 날짜 목록으로</button>\n    <div id=\"histBody\"></div>\n  </div>\n</section>\n\n<!-- ===== 분석 ===== -->\n\n<!-- ===== 설정 ===== -->\n<section class=\"tab\" id=\"tab-set\">\n  <button class=\"backbtn\" id=\"setBack\">← 대시보드로 돌아가기</button>\n  <div class=\"card\">\n<h3><span class=\"pin\"></span> QSA 데이터 가져오기</h3>\n<p class=\"desc\">기존 등록보고 앱(원본)의 데이터를 QSA로 다시 복사할 때 사용합니다. 원본은 읽기만 합니다.</p>\n<button class=\"btn pri\" id=\"qsaImportBtn\">데이터 가져오기 열기</button>\n</div>\n\n<div class=\"card\">\n    <h3><span class=\"pin\"></span> 경영지원 설정 보기</h3>\n    <div class=\"desc\">경영지원 앱(Supabase)의 설정값을 그대로 펼쳐 봅니다. 읽기만 하고 아무것도 바꾸지 않아요.</div>\n    <div class=\"row\" style=\"margin-top:12px;align-items:center\">\n      <button class=\"btn pri\" id=\"sbCfgBtn\">설정 불러오기</button>\n      <span class=\"note\" id=\"sbCfgNote\"></span>\n    </div>\n    <pre id=\"sbCfgOut\" style=\"display:none;margin-top:12px;max-height:420px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px;white-space:pre-wrap;word-break:break-all\"></pre>\n  </div>\n  <div class=\"card\" data-season-only=\"윈터\">\n    <h3><span class=\"pin\"></span> 윈터 시트 연결 테스트</h3>\n    <div class=\"desc\">접수대장과 등록대장을 읽어오기만 합니다. 시트에 아무것도 쓰지 않아요.</div>\n    <div class=\"row\" style=\"margin-top:12px;align-items:center\">\n      <button class=\"btn pri\" id=\"winTestBtn\">연결 테스트</button>\n      <span class=\"note\" id=\"winTestOut\"></span>\n    </div>\n  </div>\n  <div class=\"card\" data-season-only=\"윈터\">\n    <h3><span class=\"pin\"></span> 윈터 등록 기입 (테스트)</h3>\n    <div class=\"desc\">수험번호를 적으면 접수등록대장에 기준일을 씁니다 —\n      <b>선금</b>→B열, <b>잔금</b>→C열, <b>완납</b>→B·C 둘 다, <b>환불</b>→D열 + E열 ‘ㅇ’,\n      <b>등록포기</b>→E열 ‘ㅇ’만(결제 내역 없이 등록 안 하겠다고 연락 온 경우).\n      값은 날짜로 들어가고 <b>10/13</b> 형태로 보입니다. 이미 값이 있는 칸은 건드리지 않아요.</div>\n    <div class=\"row\" style=\"margin-top:12px;align-items:flex-end\">\n      <div class=\"field\" style=\"max-width:190px\"><label>기준일</label>\n        <input type=\"date\" id=\"winRegDate\">\n      </div>\n      <div class=\"field\" style=\"max-width:140px\"><label>구분</label>\n        <select id=\"winRegKind\"><option>선금</option><option>잔금</option><option>완납</option><option>환불</option><option>등록포기</option></select>\n      </div>\n      <div class=\"field\" style=\"flex:1;min-width:260px\"><label>수험번호 (쉼표 · 줄바꿈 · 공백 구분)</label>\n        <input id=\"winRegSids\" autocomplete=\"off\" placeholder=\"예: 4002, 4003\">\n      </div>\n      <button class=\"btn pri\" id=\"winRegBtn\">기입</button>\n    </div>\n    <div class=\"note\" id=\"winRegOut\" style=\"white-space:pre-wrap\"></div>\n  </div>\n\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 지난 등록 로그 업로드</h3>\n    <div class=\"desc\" id=\"histUpDesc\"></div>\n    <div class=\"uploads\" style=\"grid-template-columns:1fr\">\n      <label class=\"drop\" id=\"dropHist\">\n        <input type=\"file\" accept=\".csv,.xlsx,.xls\" hidden id=\"fileHist\">\n        <b id=\"histUpLabel\"></b><br><span class=\"fn\" id=\"nameHist\">파일 선택 / 끌어놓기</span>\n      </label>\n    </div>\n    <div class=\"note\" id=\"histNote2\"></div>\n  </div>\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 개강일 & 코호트</h3>\n    <div class=\"row\">\n      <div class=\"field\" data-season-only=\"정규\"><label>정규 개강일</label><input type=\"date\" id=\"cfgOpenReg\"></div>\n      <div class=\"field\" data-season-only=\"반수\"><label>반수 개강일</label><input type=\"date\" id=\"cfgOpenBan\"></div>\n      <div class=\"field\" data-season-only=\"윈터\"><label>윈터 개강일</label><input type=\"date\" id=\"cfgOpenWin\"></div>\n      <div class=\"field\"><label>기본 작성자</label><input id=\"cfgWriter\" placeholder=\"이름\"></div>\n      <button class=\"btn pri\" id=\"cfgSaveBtn\">설정 저장(공유)</button>\n    </div>\n    <div class=\"note\">개강일 기준으로 보고가 개강 전/후로 갈립니다. 매년 바뀌면 여기서 바꾸세요.</div>\n    <div class=\"row\" style=\"margin-top:16px\" data-season-only=\"정규,반수\">\n      <div class=\"field\" style=\"flex:1;min-width:280px\">\n        <label>반 목록 (개강 후 · 쉼표로 구분, 이 순서대로 항상 출력)</label>\n        <input id=\"cfgBanList\" placeholder=\"A, X, I, O, M, K, N, D, S\">\n      </div>\n    </div>\n    <div class=\"row\" style=\"margin-top:10px\" data-season-only=\"정규,반수\">\n      <div class=\"field\" style=\"flex:1;min-width:280px\">\n        <label>전형 목록 (개강 전 · 쉼표로 구분, 이 순서대로 항상 출력)</label>\n        <input id=\"cfgJhList\" placeholder=\"우선선발 전형, 선착순 전형, 수학만 전형, 특별 전형, 유시험 전형, 장학퀀텀_0T, ...\">\n      </div>\n    </div>\n    <div class=\"row\" style=\"margin-top:16px\" data-season-only=\"윈터\">\n      <div class=\"field\" style=\"flex:1;min-width:280px\">\n        <label>과정 목록 (쉼표로 구분, 이 순서대로 항상 출력)</label>\n        <input id=\"cfgCourseList\" placeholder=\"고1 과정, 고2 과정\">\n      </div>\n    </div>\n    <div class=\"row\" style=\"margin-top:12px\" data-season-only=\"윈터\">\n      <div class=\"field\" style=\"max-width:140px\"><label>고1 정원 · 남</label><input type=\"number\" id=\"cfgCapM1\" min=\"0\" placeholder=\"0\"></div>\n      <div class=\"field\" style=\"max-width:140px\"><label>고1 정원 · 여</label><input type=\"number\" id=\"cfgCapF1\" min=\"0\" placeholder=\"0\"></div>\n      <div class=\"field\" style=\"max-width:140px\"><label>고2 정원 · 남</label><input type=\"number\" id=\"cfgCapM2\" min=\"0\" placeholder=\"0\"></div>\n      <div class=\"field\" style=\"max-width:140px\"><label>고2 정원 · 여</label><input type=\"number\" id=\"cfgCapF2\" min=\"0\" placeholder=\"0\"></div>\n    </div>\n    <div class=\"row\" style=\"margin-top:12px\" data-season-only=\"윈터\">\n      <div class=\"field\" style=\"max-width:170px\"><label>총 기숙사 정원 · 남</label><input type=\"number\" id=\"cfgDormM\" min=\"0\" placeholder=\"0\"></div>\n      <div class=\"field\" style=\"max-width:170px\"><label>총 기숙사 정원 · 여</label><input type=\"number\" id=\"cfgDormF\" min=\"0\" placeholder=\"0\"></div>\n    </div>\n    <div class=\"note\" data-season-only=\"윈터\">시즌제로 정원 = 총 기숙사 정원 − 윈터 등록인원 (성별 각각)</div>\n    <div class=\"note\">등록·환불이 없는 반/전형도 raw에 항상 0으로 출력됩니다. 비워두면 그날 자료에 등장한 항목만 출력해요.</div>\n  </div>\n\n  <div class=\"card\" data-season-only=\"정규,반수\">\n    <h3><span class=\"pin\"></span> 재등록 집계 & 미등록 베이스라인</h3>\n    <div class=\"desc\">매달 재등록 기간이 시작되면 <b>현재 집계월</b>을 바꾸세요. 미등록 누적은 경영지원 앱에서 자동으로 끌어오고, 못 가져올 때만 아래 베이스라인을 씁니다.</div>\n    <div class=\"row\">\n      <div class=\"field\"><label>현재 집계월 (숫자, 예: 7)</label><input type=\"number\" id=\"cfgBillMonth\" min=\"1\" max=\"12\" placeholder=\"7\"></div>\n      <div class=\"field\"><label>경영지원 기수 매핑 (자동)</label><input id=\"cfgGisuPreview\" disabled placeholder=\"집계월 입력 시 표시\"></div>\n    </div>\n    <div class=\"note\" style=\"margin-top:6px\">매핑 규칙: <b>N월분 → 정규(N−2)기(N월)</b> · 예: 7월분 → 정규5기(7월)</div>\n\n    <div class=\"note\" style=\"margin-top:14px;font-weight:700;color:var(--ink)\">베이스라인 (경영지원 연동 실패 시 폴백) — 현재 집계월 <span id=\"blMonthTag\">-</span> 기준</div>\n    <div class=\"row\" style=\"margin-top:6px\">\n      <div class=\"field\"><label>총인원</label><input type=\"number\" id=\"cfgBlTotal\" placeholder=\"740\"></div>\n      <div class=\"field\"><label>등록인원(누적)</label><input type=\"number\" id=\"cfgBlReg\" placeholder=\"653\"></div>\n      <div class=\"field\"><label>미등록인원</label><input type=\"number\" id=\"cfgBlUnreg\" placeholder=\"87\"></div>\n      <button class=\"btn pri\" id=\"cfgBaseSaveBtn\">집계설정 저장(공유)</button>\n    </div>\n    <div class=\"note\">베이스라인은 <b>집계월마다 따로</b> 저장됩니다. 7월분으로 바꾸면 7월 베이스라인을 새로 입력하세요.</div>\n  </div>\n\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 장학 코드 매핑</h3>\n    <div class=\"desc\">일일명단 장학 칸의 코드(예: <b>Q⑥_50</b>)를 리포트 장학 줄에 연결합니다. 한 줄에 여러 코드는 쉼표로 구분. 해마다 코드가 바뀌면 여기만 고치면 됩니다.</div>\n    <div id=\"cfgJangRows\"></div>\n    <button class=\"btn pri\" id=\"cfgJangSaveBtn\" style=\"margin-top:12px\">장학 매핑 저장(공유)</button>\n    <div class=\"note\">비워두면 그 줄은 집계 안 됨. 매핑 안 된 코드는 처리 시 ‘미매핑’으로 경고합니다.</div>\n  </div>\n\n  <div class=\"card\" data-qsa-hidden style=\"display:none\">\n    <h3><span class=\"pin\"></span> 팀 비밀번호</h3>\n    <div class=\"desc\">팀원이 입장할 때 쓰는 비번입니다. 평문이 아니라 해시로만 저장돼요.</div>\n    <div class=\"row\">\n      <div class=\"field\"><label>새 비밀번호</label><input type=\"password\" id=\"cfgPw1\"></div>\n      <div class=\"field\"><label>확인</label><input type=\"password\" id=\"cfgPw2\"></div>\n      <button class=\"btn pri\" id=\"cfgPwBtn\">비번 설정/변경</button>\n    </div>\n  </div>\n\n  <div class=\"card\" data-qsa-hidden style=\"display:none\">\n    <h3><span class=\"pin\"></span> Firebase 연결</h3>\n    <div class=\"desc\">팀 공유 저장소. <b>config 객체를 붙여넣고 저장</b>하면 이 브라우저에 기억됩니다. (배포 시엔 index.html 상단 상수에 직접 넣어도 됩니다.)</div>\n    <div class=\"field\" style=\"width:100%\">\n      <label>firebaseConfig (JSON)</label>\n      <textarea id=\"cfgFb\" rows=\"8\" style=\"width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:monospace;font-size:14.5px\"></textarea>\n    </div>\n    <div class=\"row\" style=\"margin-top:12px\">\n      <button class=\"btn pri\" id=\"cfgFbBtn\">연결 저장 & 재접속</button>\n      <span class=\"note\">⚠ API 키는 도메인 제한(HTTP referrer)을 꼭 거세요. 규칙은 <code>request.auth != null</code> 기준이며 <code>if true</code>를 쓰지 않습니다.</span>\n    </div>\n  </div>\n</section>\n\n</main>\n\n<button class=\"fab\" id=\"settingsFab\" title=\"설정\" aria-label=\"설정\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg>\n</button>\n</div>\n\n<div class=\"toast\" id=\"toast\"></div>\n\n";
+export const MARKUP = "<!-- ============ GATE ============ -->\n<div id=\"gate\">\n  <div class=\"gate-card\">\n    <div class=\"logo\">GOOD BETTER BEST</div>\n    <h2>일일 등록 보고</h2>\n    <p>강남대성기숙 QUETTA · 행정실</p>\n\n    <div id=\"gateRole\">\n      <button id=\"roleViewer\" style=\"background:var(--panel2);color:var(--teal-ink);box-shadow:none;border:1px solid var(--line)\">뷰어로 보기</button>\n      <button id=\"roleStaff\">실무 로그인</button>\n    </div>\n\n    <div id=\"gatePwStep\" style=\"display:none\">\n      <input id=\"gatePw\" type=\"password\" placeholder=\"팀 비밀번호\" autocomplete=\"off\" />\n      <button id=\"gateBtn\">입장</button>\n      <div class=\"small\"><a id=\"roleBack\">← 뒤로</a></div>\n    </div>\n\n    <div id=\"gateSeasonStep\" style=\"display:none\">\n      <p style=\"margin:0 0 16px\">어느 시즌으로 들어갈까요?</p>\n      <button class=\"seasonPick\" data-season=\"정규\">정규</button>\n      <button class=\"seasonPick\" data-season=\"반수\" style=\"background:var(--panel2);color:var(--teal-ink);box-shadow:none;border:1px solid var(--line)\">반수</button>\n      <button class=\"seasonPick\" data-season=\"윈터\" style=\"background:var(--panel2);color:var(--teal-ink);box-shadow:none;border:1px solid var(--line)\">윈터</button>\n    </div>\n\n    <div class=\"err\" id=\"gateErr\"></div>\n    <div class=\"small\">\n      처음이세요? <a id=\"setupLink\">초기 설정(Firebase·비번)</a>\n    </div>\n  </div>\n</div>\n\n<!-- ============ APP ============ -->\n<div id=\"app\" style=\"display:none\">\n<header>\n  <div class=\"brand\"><b>QUETTA</b> 등록보고</div>\n  <div class=\"sub\">매일 경영지원 자료 → 등록파일 raw 행 산출</div>\n  <div class=\"spacer\"></div>\n  <div class=\"who\"><span class=\"tag pre\" id=\"seasonBadge\">정규시즌</span>\n    <a id=\"seasonChange\" style=\"color:var(--teal);cursor:pointer;font-weight:600;margin:0 12px 0 8px\">시즌 변경</a>\n    <span class=\"dot\" id=\"connDot\"></span><span id=\"connTxt\">연결 확인 중…</span></div>\n</header>\n\n<nav>\n  <button data-tab=\"input\" class=\"active\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg>일일명단 입력</button>\n  <button data-tab=\"dash\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"3\" width=\"7\" height=\"9\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\"/><rect x=\"3\" y=\"16\" width=\"7\" height=\"5\"/></svg>대시보드</button>\n  <button data-tab=\"hist\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v5h5\"/><path d=\"M3.05 13A9 9 0 1 0 6 5.3L3 8\"/><path d=\"M12 7v5l4 2\"/></svg>지난 등록 보기</button>\n  <button data-tab=\"set\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 1v3M12 20v3M4.22 4.22l2.12 2.12M17.66 17.66l2.12 2.12M1 12h3M20 12h3M4.22 19.78l2.12-2.12M17.66 6.34l2.12-2.12\"/></svg>설정</button>\n</nav>\n\n<main>\n\n<!-- ===== 입력 ===== -->\n<section class=\"tab active\" id=\"tab-input\">\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 기준 날짜 & 시즌</h3>\n    <div class=\"desc\">개강일 설정값과 비교해 <b>개강 전(전형·계열 단위)</b> / <b>개강 후(반 단위)</b>로 자동 분기합니다.</div>\n    <div class=\"row\">\n      <div class=\"field\"><label>기준 날짜</label><input type=\"date\" id=\"baseDate\"></div>\n      <div class=\"field\"><label>시즌</label>\n        <select id=\"season\" disabled title=\"시즌은 입장 화면에서 선택합니다\"><option value=\"정규\">정규</option><option value=\"반수\">반수</option><option value=\"윈터\">윈터</option><option value=\"시즌제로\">시즌제로</option></select>\n      </div>\n      <div class=\"field\"><label>작성자</label><input id=\"writer\" placeholder=\"이름\"></div>\n      <div class=\"field\" data-season-only=\"시즌제로\" style=\"max-width:150px\"><label>유시험 오늘 합격</label><input type=\"number\" min=\"0\" id=\"zeroHab\" placeholder=\"0\"></div>\n      <div class=\"field\"><label>현재 구분</label><div id=\"splitTag\" style=\"padding-top:6px\"></div></div>\n    </div>\n  </div>\n\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 자료 불러오기</h3>\n    <div class=\"desc\">아래 버튼으로 자료를 불러오면 상태등이 켜집니다. 마지막에 <b>학생명단으로 등록잡기</b>를 누르세요.</div>\n    <div class=\"statusrow\" id=\"loadStatus\">\n      <span class=\"stled\" data-k=\"sb\"><i></i> 경영지원 일일명단</span>\n      <span class=\"stled\" data-k=\"master\"><i></i> 마스터·접수현황</span>\n      <span class=\"stled\" data-k=\"roster\"><i></i> 학생명단</span>\n      <span class=\"stled\" data-k=\"refund\"><i></i> 환불</span>\n    </div>\n    <div class=\"row\" style=\"margin-top:16px\">\n      <button class=\"btn\" id=\"sbDailyBtn\">경영지원에서 일일명단 불러오기</button>\n      <button class=\"btn\" id=\"gsLoadBtn\">구글시트에서 마스터·접수현황 불러오기</button>\n      <button class=\"btn\" id=\"writebackBtn\" data-season-only=\"정규,반수\">학생명단에 재등록일 기입</button>\n      <button class=\"btn\" id=\"refundBtn\" data-season-only=\"정규,반수\">환불자 이동</button>\n      <button class=\"btn\" id=\"winRegBtn2\" data-season-only=\"윈터,시즌제로\">접수대장에 등록 기입</button>\n      <button class=\"btn\" id=\"winRefBtn2\" data-season-only=\"윈터,시즌제로\">접수대장에 환불 기입</button>\n      <button class=\"btn pri\" id=\"rosterBtn\">학생명단으로 등록잡기</button>\n      <span class=\"note\" id=\"inputNote\">권장: 자료 불러온 뒤 <b>학생명단으로 등록잡기</b> — 편성·재등록·미납을 한 번에 계산합니다.</span>\n    </div>\n    <div class=\"note\" id=\"gsNote\" style=\"margin-top:8px\"></div>\n\n    <div id=\"winWbPanel\" style=\"display:none;margin-top:16px\">\n      <div class=\"card\" style=\"margin-bottom:0\">\n        <h3 style=\"justify-content:space-between\">\n          <span><span class=\"pin\"></span> <span id=\"winWbTitle\">접수대장 기입 미리보기</span></span>\n          <span class=\"note\" id=\"winWbSummary\"></span>\n        </h3>\n        <div class=\"desc\">경영지원 그날 명단을 접수대장에서 수험번호로 찾아 기입합니다.\n          <b>선금</b>→B열, <b>완납</b>→B·C열, <b>잔금</b>→C열, <b>환불</b>→D열+E열 ‘ㅇ’.\n          이미 값이 있는 칸은 건너뜁니다 — 덮어쓰지 않습니다.</div>\n        <div class=\"tablewrap\" style=\"max-height:380px\"><table id=\"winWbTable\"></table></div>\n        <div class=\"row\" style=\"margin-top:12px\">\n          <button class=\"btn pri\" id=\"winWbApplyBtn\" disabled>접수대장에 기입 실행</button>\n          <button class=\"btn\" id=\"winWbCancelBtn\">닫기</button>\n          <span class=\"note\" id=\"winWbApplyNote\" style=\"white-space:pre-wrap\"></span>\n        </div>\n      </div>\n    </div>\n\n    <div id=\"wbPanel\" style=\"display:none;margin-top:16px\">\n      <div class=\"card\" style=\"margin-bottom:0\">\n        <h3 style=\"justify-content:space-between\">\n          <span><span class=\"pin\"></span> 재등록일 기입 미리보기</span>\n          <span class=\"note\" id=\"wbSummary\"></span>\n        </h3>\n        <div class=\"desc\">경영지원 그날 결제자를 학생명단에서 찾아, <b>정규월 칸이 빈 학생만</b> 기입합니다. 아래를 확인하고 실행하세요. (이미 값이 있으면 건너뜀 — 덮어쓰지 않음)</div>\n        <div class=\"tablewrap\" style=\"max-height:380px\"><table id=\"wbTable\"></table></div>\n        <div class=\"row\" style=\"margin-top:12px\">\n          <button class=\"btn pri\" id=\"wbApplyBtn\" disabled>학생명단에 기입 실행</button>\n          <button class=\"btn\" id=\"wbCancelBtn\">닫기</button>\n          <span class=\"note\" id=\"wbApplyNote\"></span>\n        </div>\n      </div>\n    </div>\n\n  </div>\n</section>\n\n<!-- ===== 대시보드 ===== -->\n<section class=\"tab\" id=\"tab-dash\">\n  <div class=\"card\" id=\"dashEmpty\">\n    <h3><span class=\"pin\"></span> 일일 등록 현황</h3>\n    <div class=\"desc\">아직 처리된 자료가 없어요. <b>일일명단 입력</b> 탭에서 자료를 올리고 처리하면 여기 결과가 나옵니다.</div>\n  </div>\n\n  <div id=\"winHero\" class=\"hero\" style=\"display:none\">\n    <div class=\"hero-panel\" id=\"winHero1\">\n      <div class=\"hero-panel-label\">TODAY</div>\n      <div class=\"hero-duo\">\n        <div class=\"hero-stat\"><span class=\"hero-num\" id=\"winHero1Reg\">0</span><span class=\"hero-lab\">등록</span></div>\n        <div class=\"hero-div\"></div>\n        <div class=\"hero-stat\"><span class=\"hero-num\" id=\"winHero1Ref\">0</span><span class=\"hero-lab\">환불</span></div>\n      </div>\n      <div class=\"hero-panel-row\" id=\"winHero1Mini\"></div>\n      <span class=\"hero-ghost\" id=\"winHero1Ghost\">고1</span>\n      <span class=\"hero-mark\"></span>\n    </div>\n    <div class=\"hero-panel\" id=\"winHero2\">\n      <div class=\"hero-panel-label\">TODAY</div>\n      <div class=\"hero-duo\">\n        <div class=\"hero-stat\"><span class=\"hero-num\" id=\"winHero2Reg\">0</span><span class=\"hero-lab\">등록</span></div>\n        <div class=\"hero-div\"></div>\n        <div class=\"hero-stat\"><span class=\"hero-num\" id=\"winHero2Ref\">0</span><span class=\"hero-lab\">환불</span></div>\n      </div>\n      <div class=\"hero-panel-row\" id=\"winHero2Mini\"></div>\n      <span class=\"hero-ghost\" id=\"winHero2Ghost\">고2</span>\n      <span class=\"hero-mark\"></span>\n    </div>\n  </div>\n\n  <div class=\"stats\" id=\"winTiles\" style=\"display:none\"></div>\n\n  <div class=\"card\" id=\"winDash\" style=\"display:none\">\n    <h3 style=\"justify-content:space-between\">\n      <span><span class=\"pin\"></span> <span id=\"winDashTitle\">윈터 등록현황</span></span>\n      <span class=\"note\" id=\"winDashNote\"></span>\n    </h3>\n    <div class=\"desc\" id=\"winDashDesc\">접수는 접수대장, 등록·환불·완납은 경영지원 일일명단 기준입니다. 성별은 수험번호로 접수대장과 맞춥니다.</div>\n    <div id=\"winWarn\"></div>\n    <div id=\"winDashTable\" style=\"margin-top:12px\"></div>\n    <div id=\"zeroJangBox\" style=\"display:none\"></div>\n\n    <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin:18px 0 6px;display:flex;justify-content:space-between;align-items:center\">\n      <span>오늘 등록·환불 요약 (일자별등록 시트용)</span>\n      <button class=\"btn\" id=\"winReportCopyBtn\">한 줄 복사</button>\n    </div>\n    <div class=\"desc\">2027일자별등록 시트에 붙여넣는 한 줄입니다. 학년 구분 없이 합계이고,\n      <b>복사는 금일등록·금일환불 2칸만</b> — 전일등록·등록인원은 시트 수식입니다.</div>\n    <div class=\"tablewrap\"><table id=\"winReportTable\"></table></div>\n\n    <div class=\"row\" style=\"margin-top:14px\">\n      <button class=\"btn pri\" id=\"winDashWriteBtn\">등록대장에 기입</button>\n      <button class=\"btn\" id=\"winSaveBtn\">현황 저장(공유)</button>\n      <button class=\"btn\" id=\"winPrevBtn\">전일 불러오기</button>\n      <span class=\"note\" id=\"winDashOut\" style=\"white-space:pre-wrap\"></span>\n    </div>\n\n    <div id=\"winZeroBox\">\n    <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin:18px 0 6px\">시즌제로 가용 정원</div>\n    <div class=\"desc\">총 기숙사 정원 − 윈터 등록인원. 설정에서 기숙사 정원을 넣어야 계산됩니다.</div>\n    <div class=\"tablewrap\"><table id=\"winZeroTable\"></table></div>\n    </div>\n  </div>\n\n  <div id=\"dashContent\" style=\"display:none\">\n    <div class=\"hero\">\n      <div class=\"hero-left\">\n        <div class=\"eyebrow\">DAILY ENROLLMENT REPORT</div>\n        <h1 class=\"hero-title\" id=\"heroTitle\"></h1>\n        <div class=\"hero-sub\" id=\"heroSub\"></div>\n      </div>\n      <div class=\"hero-panel\">\n        <div class=\"hero-panel-label\">TODAY · 금일 현황</div>\n        <div class=\"hero-duo\">\n          <div class=\"hero-stat\"><span class=\"hero-num\" id=\"heroNew\">0</span><span class=\"hero-lab\">신규</span></div>\n          <div class=\"hero-div\"></div>\n          <div class=\"hero-stat\"><span class=\"hero-num\" id=\"heroOut\">0</span><span class=\"hero-lab\">퇴소</span></div>\n        </div>\n        <div class=\"hero-panel-row\" id=\"heroMini\"></div>\n        <span class=\"hero-mark\"></span>\n      </div>\n    </div>\n    <div class=\"stats\" id=\"statTiles\"></div>\n\n    <div class=\"card\" id=\"reportCard\">\n      <h3 style=\"justify-content:space-between\">\n        <span><span class=\"pin\"></span> 오늘 신규·퇴소 요약</span>\n        <button class=\"btn\" id=\"reportCopyBtn\">한 줄 복사</button>\n      </h3>\n      <div class=\"desc\">일자별누적(원장님) 시트에 붙여넣는 한 줄입니다. 등록인원 = 전일등록 + 금일등록 + 금일환불. <b>복사는 금일등록·금일환불 2칸만</b> (전일등록·등록인원은 시트 수식).</div>\n      <div class=\"tablewrap\"><table id=\"reportTable\"></table></div>\n      <div class=\"note\" id=\"reportNote\"></div>\n    </div>\n    <div class=\"card\">\n      <h3 style=\"justify-content:space-between\">\n        <span><span class=\"pin\"></span> <span id=\"dashTitle\"></span></span>\n        <span>\n          <button class=\"btn\" id=\"enrollBtn\">개강후 시트 기입</button>\n          <button class=\"btn\" id=\"saveBtn\">현황 저장(공유)</button>\n          <button class=\"btn\" id=\"loadPrevBtn\">전일 불러오기</button>\n        </span>\n      </h3>\n      <div class=\"desc\" id=\"dashMeta\"></div>\n      <div id=\"warnBox\"></div>\n      <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin-bottom:6px\">① 편성현황 (신규 − 퇴소)</div>\n      <div class=\"tablewrap\"><table id=\"dashTable\"></table></div>\n      <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin:18px 0 6px\">② 재등록 (등록 − 미등록)</div>\n      <div class=\"tablewrap\"><table id=\"dashTable2\"></table></div>\n      <div class=\"note\">편성계 = 전일편성 + 신규 − 퇴소 · 등록계 = 전일등록 + 재등록 − 환불 · 미납 = 편성계 − 등록계. 전일값은 ‘현황 저장’ 시 다음날로 이어집니다.</div>\n\n      <div id=\"enPanel\" style=\"display:none;margin-top:16px;border-top:1px solid var(--line);padding-top:16px\">\n        <div class=\"note\" style=\"font-weight:700;color:var(--ink);margin-bottom:6px;display:flex;justify-content:space-between\">\n          <span>개강후 블록 기입 미리보기</span><span class=\"note\" id=\"enSummary\"></span>\n        </div>\n        <div class=\"tablewrap\" style=\"max-height:360px\"><table id=\"enTable\"></table></div>\n        <div class=\"row\" style=\"margin-top:12px;align-items:center\">\n          <label style=\"display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--ink)\">\n            <input type=\"checkbox\" id=\"enResetPrevReg\"> 전일등록(O열) 0으로 리셋\n          </label>\n          <span class=\"note\" style=\"margin:0\">집계월이 바뀐 첫 기입에만 켜세요. 편성 전일값은 그대로 이월됩니다.</span>\n        </div>\n        <div class=\"row\" style=\"margin-top:12px\">\n          <button class=\"btn pri\" id=\"enApplyBtn\">2026정규에 기입 실행</button>\n          <button class=\"btn\" id=\"enCancelBtn\">닫기</button>\n          <span class=\"note\" id=\"enApplyNote\"></span>\n        </div>\n      </div>\n    </div>\n\n    <div class=\"card\" id=\"receiptCard\" style=\"display:none\">\n      <h3><span class=\"pin\"></span> 접수 현황 (개강후 간헐 접수)</h3>\n      <div class=\"desc\">접수대장에서 오늘 날짜 접수를 전형별로 집계했어요. <b>유시험 합격만 수기 입력</b> 후 대시보드의 <b>개강후 시트 기입</b>을 누르면 접수 블록까지 함께 반영됩니다.</div>\n      <div class=\"tablewrap\"><table id=\"receiptTable\"></table></div>\n      <div class=\"row\" style=\"margin-top:10px;align-items:center;gap:10px\">\n        <label class=\"note\" style=\"font-weight:700;color:var(--ink)\">유시험 합격(수기)</label>\n        <input id=\"usiHab\" type=\"number\" min=\"0\" placeholder=\"0\" style=\"width:110px\">\n        <span class=\"note\">유시험 접수=합격이 아니므로 합격 인원을 직접 입력하세요. (나머지 전형은 접수=합격 자동)</span>\n      </div>\n    </div>\n\n    <div class=\"card\" id=\"jangCard\" style=\"display:none\">\n      <h3><span class=\"pin\"></span> 장학생 현황 (오늘)</h3>\n      <div class=\"desc\">오늘 장학 접수·등록·환불을 종류별로 집계했어요. 개강후 시트 기입 시 장학 블록에 함께 반영됩니다.</div>\n      <div class=\"tablewrap\"><table id=\"jangTable\"></table></div>\n    </div>\n\n    <div class=\"card\">\n      <h3 style=\"justify-content:space-between\">\n        <span><span class=\"pin\"></span> 경영지원 현황 대조</span>\n        <button class=\"btn\" id=\"verifyBtn\">불러와 대조</button>\n      </h3>\n      <div class=\"desc\">경영지원 등록관리 앱(Supabase)의 같은 날짜 합계와 자동 비교합니다. 읽기 전용이라 그쪽 데이터는 바뀌지 않아요.</div>\n      <div id=\"verifyBox\"><div class=\"note\">‘불러와 대조’를 누르면 경영지원 앱 값을 읽어와 비교합니다.</div></div>\n    </div>\n  </div>\n</section>\n<section class=\"tab\" id=\"tab-hist\">\n  <div class=\"card\" id=\"histList\">\n    <h3><span class=\"pin\"></span> 지난 등록 보기</h3>\n    <div class=\"desc\">날짜를 골라 그날의 등록 현황을 봅니다 (선택일까지 누적 반영). <b>raw 로그 파일은 설정 탭에서 올려주세요.</b></div>\n    <div class=\"row\" style=\"margin-top:14px;align-items:center\">\n      <div class=\"field\" style=\"min-width:220px\"><label>날짜 선택</label>\n        <select id=\"histDate\" disabled><option>설정 탭에서 raw 로그를 먼저 올리세요</option></select>\n      </div>\n      <button class=\"btn pri\" id=\"histViewBtn\" disabled>이 날짜 현황 보기</button>\n      <button class=\"btn\" id=\"histReloadBtn\" title=\"다른 사람이 과거 날짜를 수정한 경우에만 사용\">전체 새로고침</button>\n      <span class=\"note\" id=\"histNote\"></span>\n    </div>\n  </div>\n  <div id=\"histView\" style=\"display:none\">\n    <button class=\"backbtn\" id=\"histBack\">← 날짜 목록으로</button>\n    <div id=\"histBody\"></div>\n  </div>\n</section>\n\n<!-- ===== 분석 ===== -->\n\n<!-- ===== 설정 ===== -->\n<section class=\"tab\" id=\"tab-set\">\n  <button class=\"backbtn\" id=\"setBack\">← 대시보드로 돌아가기</button>\n  <div class=\"card\">\n<h3><span class=\"pin\"></span> QSA 데이터 가져오기</h3>\n<p class=\"desc\">기존 등록보고 앱(원본)의 데이터를 QSA로 다시 복사할 때 사용합니다. 원본은 읽기만 합니다.</p>\n<button class=\"btn pri\" id=\"qsaImportBtn\">데이터 가져오기 열기</button>\n</div>\n\n<div class=\"card\">\n    <h3><span class=\"pin\"></span> 경영지원 설정 보기</h3>\n    <div class=\"desc\">경영지원 앱(Supabase)의 설정값을 그대로 펼쳐 봅니다. 읽기만 하고 아무것도 바꾸지 않아요.</div>\n    <div class=\"row\" style=\"margin-top:12px;align-items:center\">\n      <button class=\"btn pri\" id=\"sbCfgBtn\">설정 불러오기</button>\n      <span class=\"note\" id=\"sbCfgNote\"></span>\n    </div>\n    <pre id=\"sbCfgOut\" style=\"display:none;margin-top:12px;max-height:420px;overflow:auto;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px;white-space:pre-wrap;word-break:break-all\"></pre>\n  </div>\n  <div class=\"card\" data-season-only=\"시즌제로\">\n    <h3><span class=\"pin\"></span> 시즌제로 시트 탭 이름</h3>\n    <div class=\"desc\">해마다 새 시트를 쓰면 탭 이름만 여기서 바꿉니다. 시트 주소는 Apps Script(zero 파일)에 적힌 시트만 열립니다.</div>\n    <div class=\"row\">\n      <div class=\"field\"><label>접수대장 탭</label><input id=\"zeroTabReceipt\" placeholder=\"접수등록대장\"></div>\n      <div class=\"field\"><label>등록현황 탭</label><input id=\"zeroTabReport\" placeholder=\"2027Zero\"></div>\n      <div class=\"field\"><label>raw 탭</label><input id=\"zeroTabRaw\" placeholder=\"2027raw\"></div>\n      <button class=\"btn pri\" id=\"zeroTabSave\">저장</button>\n      <span class=\"note\" id=\"zeroTabOut\"></span>\n    </div>\n  </div>\n  <div class=\"card\" data-season-only=\"윈터,시즌제로\">\n    <h3><span class=\"pin\"></span> 윈터 시트 연결 테스트</h3>\n    <div class=\"desc\">접수대장과 등록대장을 읽어오기만 합니다. 시트에 아무것도 쓰지 않아요.</div>\n    <div class=\"row\" style=\"margin-top:12px;align-items:center\">\n      <button class=\"btn pri\" id=\"winTestBtn\">연결 테스트</button>\n      <span class=\"note\" id=\"winTestOut\"></span>\n    </div>\n  </div>\n  <div class=\"card\" data-season-only=\"윈터,시즌제로\">\n    <h3><span class=\"pin\"></span> 윈터 등록 기입 (테스트)</h3>\n    <div class=\"desc\">수험번호를 적으면 접수등록대장에 기준일을 씁니다 —\n      <b>선금</b>→B열, <b>잔금</b>→C열, <b>완납</b>→B·C 둘 다, <b>환불</b>→D열 + E열 ‘ㅇ’,\n      <b>등록포기</b>→E열 ‘ㅇ’만(결제 내역 없이 등록 안 하겠다고 연락 온 경우).\n      값은 날짜로 들어가고 <b>10/13</b> 형태로 보입니다. 이미 값이 있는 칸은 건드리지 않아요.</div>\n    <div class=\"row\" style=\"margin-top:12px;align-items:flex-end\">\n      <div class=\"field\" style=\"max-width:190px\"><label>기준일</label>\n        <input type=\"date\" id=\"winRegDate\">\n      </div>\n      <div class=\"field\" style=\"max-width:140px\"><label>구분</label>\n        <select id=\"winRegKind\"><option>선금</option><option>잔금</option><option>완납</option><option>환불</option><option>등록포기</option></select>\n      </div>\n      <div class=\"field\" style=\"flex:1;min-width:260px\"><label>수험번호 (쉼표 · 줄바꿈 · 공백 구분)</label>\n        <input id=\"winRegSids\" autocomplete=\"off\" placeholder=\"예: 4002, 4003\">\n      </div>\n      <button class=\"btn pri\" id=\"winRegBtn\">기입</button>\n    </div>\n    <div class=\"note\" id=\"winRegOut\" style=\"white-space:pre-wrap\"></div>\n  </div>\n\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 지난 등록 로그 업로드</h3>\n    <div class=\"desc\" id=\"histUpDesc\"></div>\n    <div class=\"uploads\" style=\"grid-template-columns:1fr\">\n      <label class=\"drop\" id=\"dropHist\">\n        <input type=\"file\" accept=\".csv,.xlsx,.xls\" hidden id=\"fileHist\">\n        <b id=\"histUpLabel\"></b><br><span class=\"fn\" id=\"nameHist\">파일 선택 / 끌어놓기</span>\n      </label>\n    </div>\n    <div class=\"note\" id=\"histNote2\"></div>\n  </div>\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 개강일 & 코호트</h3>\n    <div class=\"row\">\n      <div class=\"field\" data-season-only=\"정규\"><label>정규 개강일</label><input type=\"date\" id=\"cfgOpenReg\"></div>\n      <div class=\"field\" data-season-only=\"반수\"><label>반수 개강일</label><input type=\"date\" id=\"cfgOpenBan\"></div>\n      <div class=\"field\" data-season-only=\"윈터\"><label>윈터 개강일</label><input type=\"date\" id=\"cfgOpenWin\"></div>\n      <div class=\"field\"><label>기본 작성자</label><input id=\"cfgWriter\" placeholder=\"이름\"></div>\n      <button class=\"btn pri\" id=\"cfgSaveBtn\">설정 저장(공유)</button>\n    </div>\n    <div class=\"note\">개강일 기준으로 보고가 개강 전/후로 갈립니다. 매년 바뀌면 여기서 바꾸세요.</div>\n    <div class=\"row\" style=\"margin-top:16px\" data-season-only=\"정규,반수\">\n      <div class=\"field\" style=\"flex:1;min-width:280px\">\n        <label>반 목록 (개강 후 · 쉼표로 구분, 이 순서대로 항상 출력)</label>\n        <input id=\"cfgBanList\" placeholder=\"A, X, I, O, M, K, N, D, S\">\n      </div>\n    </div>\n    <div class=\"row\" style=\"margin-top:10px\" data-season-only=\"정규,반수\">\n      <div class=\"field\" style=\"flex:1;min-width:280px\">\n        <label>전형 목록 (개강 전 · 쉼표로 구분, 이 순서대로 항상 출력)</label>\n        <input id=\"cfgJhList\" placeholder=\"우선선발 전형, 선착순 전형, 수학만 전형, 특별 전형, 유시험 전형, 장학퀀텀_0T, ...\">\n      </div>\n    </div>\n    <div class=\"row\" style=\"margin-top:16px\" data-season-only=\"윈터\">\n      <div class=\"field\" style=\"flex:1;min-width:280px\">\n        <label>과정 목록 (쉼표로 구분, 이 순서대로 항상 출력)</label>\n        <input id=\"cfgCourseList\" placeholder=\"고1 과정, 고2 과정\">\n      </div>\n    </div>\n    <div class=\"row\" style=\"margin-top:12px\" data-season-only=\"윈터\">\n      <div class=\"field\" style=\"max-width:140px\"><label>고1 정원 · 남</label><input type=\"number\" id=\"cfgCapM1\" min=\"0\" placeholder=\"0\"></div>\n      <div class=\"field\" style=\"max-width:140px\"><label>고1 정원 · 여</label><input type=\"number\" id=\"cfgCapF1\" min=\"0\" placeholder=\"0\"></div>\n      <div class=\"field\" style=\"max-width:140px\"><label>고2 정원 · 남</label><input type=\"number\" id=\"cfgCapM2\" min=\"0\" placeholder=\"0\"></div>\n      <div class=\"field\" style=\"max-width:140px\"><label>고2 정원 · 여</label><input type=\"number\" id=\"cfgCapF2\" min=\"0\" placeholder=\"0\"></div>\n    </div>\n    <div class=\"row\" style=\"margin-top:12px\" data-season-only=\"윈터\">\n      <div class=\"field\" style=\"max-width:170px\"><label>총 기숙사 정원 · 남</label><input type=\"number\" id=\"cfgDormM\" min=\"0\" placeholder=\"0\"></div>\n      <div class=\"field\" style=\"max-width:170px\"><label>총 기숙사 정원 · 여</label><input type=\"number\" id=\"cfgDormF\" min=\"0\" placeholder=\"0\"></div>\n    </div>\n    <div class=\"note\" data-season-only=\"윈터\">시즌제로 정원 = 총 기숙사 정원 − 윈터 등록인원 (성별 각각)</div>\n    <div class=\"note\">등록·환불이 없는 반/전형도 raw에 항상 0으로 출력됩니다. 비워두면 그날 자료에 등장한 항목만 출력해요.</div>\n  </div>\n\n  <div class=\"card\" data-season-only=\"정규,반수\">\n    <h3><span class=\"pin\"></span> 재등록 집계 & 미등록 베이스라인</h3>\n    <div class=\"desc\">매달 재등록 기간이 시작되면 <b>현재 집계월</b>을 바꾸세요. 미등록 누적은 경영지원 앱에서 자동으로 끌어오고, 못 가져올 때만 아래 베이스라인을 씁니다.</div>\n    <div class=\"row\">\n      <div class=\"field\"><label>현재 집계월 (숫자, 예: 7)</label><input type=\"number\" id=\"cfgBillMonth\" min=\"1\" max=\"12\" placeholder=\"7\"></div>\n      <div class=\"field\"><label>경영지원 기수 매핑 (자동)</label><input id=\"cfgGisuPreview\" disabled placeholder=\"집계월 입력 시 표시\"></div>\n    </div>\n    <div class=\"note\" style=\"margin-top:6px\">매핑 규칙: <b>N월분 → 정규(N−2)기(N월)</b> · 예: 7월분 → 정규5기(7월)</div>\n\n    <div class=\"note\" style=\"margin-top:14px;font-weight:700;color:var(--ink)\">베이스라인 (경영지원 연동 실패 시 폴백) — 현재 집계월 <span id=\"blMonthTag\">-</span> 기준</div>\n    <div class=\"row\" style=\"margin-top:6px\">\n      <div class=\"field\"><label>총인원</label><input type=\"number\" id=\"cfgBlTotal\" placeholder=\"740\"></div>\n      <div class=\"field\"><label>등록인원(누적)</label><input type=\"number\" id=\"cfgBlReg\" placeholder=\"653\"></div>\n      <div class=\"field\"><label>미등록인원</label><input type=\"number\" id=\"cfgBlUnreg\" placeholder=\"87\"></div>\n      <button class=\"btn pri\" id=\"cfgBaseSaveBtn\">집계설정 저장(공유)</button>\n    </div>\n    <div class=\"note\">베이스라인은 <b>집계월마다 따로</b> 저장됩니다. 7월분으로 바꾸면 7월 베이스라인을 새로 입력하세요.</div>\n  </div>\n\n  <div class=\"card\">\n    <h3><span class=\"pin\"></span> 장학 코드 매핑</h3>\n    <div class=\"desc\">일일명단 장학 칸의 코드(예: <b>Q⑥_50</b>)를 리포트 장학 줄에 연결합니다. 한 줄에 여러 코드는 쉼표로 구분. 해마다 코드가 바뀌면 여기만 고치면 됩니다.</div>\n    <div id=\"cfgJangRows\"></div>\n    <button class=\"btn pri\" id=\"cfgJangSaveBtn\" style=\"margin-top:12px\">장학 매핑 저장(공유)</button>\n    <div class=\"note\">비워두면 그 줄은 집계 안 됨. 매핑 안 된 코드는 처리 시 ‘미매핑’으로 경고합니다.</div>\n  </div>\n\n  <div class=\"card\" data-qsa-hidden style=\"display:none\">\n    <h3><span class=\"pin\"></span> 팀 비밀번호</h3>\n    <div class=\"desc\">팀원이 입장할 때 쓰는 비번입니다. 평문이 아니라 해시로만 저장돼요.</div>\n    <div class=\"row\">\n      <div class=\"field\"><label>새 비밀번호</label><input type=\"password\" id=\"cfgPw1\"></div>\n      <div class=\"field\"><label>확인</label><input type=\"password\" id=\"cfgPw2\"></div>\n      <button class=\"btn pri\" id=\"cfgPwBtn\">비번 설정/변경</button>\n    </div>\n  </div>\n\n  <div class=\"card\" data-qsa-hidden style=\"display:none\">\n    <h3><span class=\"pin\"></span> Firebase 연결</h3>\n    <div class=\"desc\">팀 공유 저장소. <b>config 객체를 붙여넣고 저장</b>하면 이 브라우저에 기억됩니다. (배포 시엔 index.html 상단 상수에 직접 넣어도 됩니다.)</div>\n    <div class=\"field\" style=\"width:100%\">\n      <label>firebaseConfig (JSON)</label>\n      <textarea id=\"cfgFb\" rows=\"8\" style=\"width:100%;padding:11px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-family:monospace;font-size:14.5px\"></textarea>\n    </div>\n    <div class=\"row\" style=\"margin-top:12px\">\n      <button class=\"btn pri\" id=\"cfgFbBtn\">연결 저장 & 재접속</button>\n      <span class=\"note\">⚠ API 키는 도메인 제한(HTTP referrer)을 꼭 거세요. 규칙은 <code>request.auth != null</code> 기준이며 <code>if true</code>를 쓰지 않습니다.</span>\n    </div>\n  </div>\n</section>\n\n</main>\n\n<button class=\"fab\" id=\"settingsFab\" title=\"설정\" aria-label=\"설정\">\n  <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z\"/></svg>\n</button>\n</div>\n\n<div class=\"toast\" id=\"toast\"></div>\n\n";
 
 export async function start($R, __QSA) {
   const { doc, getDoc, setDoc, getDocs, collection, writeBatch, query, orderBy, startAt, endAt, documentId } = __QSA.fs;
@@ -111,7 +111,7 @@ async function writeRosterDates(month, wy, wm, wd, sids){
 async function fetchSheet(which, tries){
   const max=tries||3; let last='';
   for(let i=1;i<=max;i++){
-    const url=`${GS_URL}?token=${encodeURIComponent(GS_TOKEN)}&which=${which}&_t=${Date.now()}`;
+    const url=`${GS_URL}?token=${encodeURIComponent(GS_TOKEN)}&which=${which}${which==='zero'?'&tab='+encodeURIComponent(ZERO_TABS.receiptTab):''}&_t=${Date.now()}`;
     const ac=new AbortController(); const to=setTimeout(()=>ac.abort(), 60000);  // 60초 넘게 매달리지 않음
     try{
       const res=await fetch(url, {cache:'no-store', signal:ac.signal});
@@ -169,6 +169,7 @@ async function sbUnpaidByBan(assign, banList){
 function _refDateSb(r){ return r.processedDate || (r.processedAt? (d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`)(new Date(r.processedAt)) : ''); }
 // 내역 문자열에서 시즌·과정·구분을 뽑는다. 예: '[고1]윈터_완납' → {course:'고1 과정', kind:'완납'}
 // 윈터는 하나의 내역 문자열에 과정·시즌·구분이 다 들어 있다(정규는 '정규8기(10월)' 형태).
+const _winParseTerm=(t)=>winParseTerm(t);
 function winParseTerm(term){
   const t=String(term||'');
   if(!/윈터/.test(t)) return null;
@@ -179,7 +180,7 @@ function winParseTerm(term){
 }
 
 async function buildDailyFromSb(date){
-  if(_seasonNow()==='윈터') return buildWinterDailyFromSb(date);
+  if(_seasonNow()==='윈터' || isZero()) return buildWinterDailyFromSb(date);
   const st=await loadSbState();
   const pays=Array.isArray(st.pays)?st.pays:[];
   const refunds=Array.isArray(st.refunds)?st.refunds:[];
@@ -223,15 +224,18 @@ async function winWbPreview(mode){
   if(!date){ toast('기준 날짜를 먼저 선택하세요'); return; }
   note.textContent='명단·접수대장 불러오는 중…';
   try{
-    const rows = STATE.winterLedger || (await fetchSheet('winter')).rows;
-    STATE.winterLedger = rows;
-    const daily = (STATE.daily && STATE.daily.winter && STATE.daily.fileDate===date)
+    const rows = wlLedger() || (await fetchSheet(wlWhich())).rows;
+    setWlLedger(rows);
+    const daily = (STATE.daily && STATE.daily.winter && STATE.daily.season===_seasonNow() && STATE.daily.fileDate===date)
                 ? STATE.daily : await buildDailyFromSb(date);
     STATE.daily = daily;
+    const Z=isZero();
 
     const hdr=(rows[0]||[]).map(_wn);
     const ix=n=>hdr.indexOf(_wn(n));
-    const Ix={ sid:ix('수험번호'), 예비:ix('예비 교습비'), 완납:ix('교습비 완납'),
+    const Ix= Z
+      ? { sid:ix('수험번호'), 예비:ix('1차(1월)분'), 완납:-1, 환불:ix('환불'), 무의사:ix('등록의사X'), 과정:ix('전형방법'), 이름:-1 }
+      : { sid:ix('수험번호'), 예비:ix('예비 교습비'), 완납:ix('교습비 완납'),
                환불:ix('환불'), 무의사:ix('등록의사없음'), 과정:ix('시험유형'), 이름:ix('성명') };
     const cur={};
     for(let r=1;r<rows.length;r++){
@@ -240,7 +244,7 @@ async function winWbPreview(mode){
       if(sid && !cur[sid]) cur[sid]={
         row:r+1, 과정:String(row[Ix.과정]||'').trim(), 이름:String(row[Ix.이름]||'').trim(),
         B:String(row[Ix.예비]==null?'':row[Ix.예비]).trim(),
-        C:String(row[Ix.완납]==null?'':row[Ix.완납]).trim(),
+        C:Ix.완납<0?'':String(row[Ix.완납]==null?'':row[Ix.완납]).trim(),
         D:String(row[Ix.환불]==null?'':row[Ix.환불]).trim()
       };
     }
@@ -250,7 +254,9 @@ async function winWbPreview(mode){
       const f=cur[x.sid];
       const kind = mode==='ref' ? '환불' : (x.kind||'');     // 못 읽으면 비워둔다 — 추측해서 기입하지 않는다
       const label = mode==='ref' ? '환불' : (x.conv ? '완납전환' : kind||'');
-      const cols = kind==='환불' ? ['D','E'] : kind==='완납' ? ['B','C'] : kind==='잔금' ? ['C'] : kind==='선금' ? ['B'] : [];
+      const cols = Z
+        ? (kind==='환불' ? ['D','E'] : (kind==='완납'||kind==='선금') ? ['B'] : [])     // 시즌제로: 1차(1월)분 한 칸
+        : (kind==='환불' ? ['D','E'] : kind==='완납' ? ['B','C'] : kind==='잔금' ? ['C'] : kind==='선금' ? ['B'] : []);
       const need = cols.filter(c=>c!=='E');
       const taken = !f ? [] : need.filter(c=>f[c]);
       const state = !kind ? '구분불명' : !f ? '없음' : (taken.length===need.length ? '건너뜀' : '기입');
@@ -301,13 +307,13 @@ if(_wwa) _wwa.onclick=async()=>{
   const lines=[];
   try{
     for(const kind of Object.keys(groups)){
-      const j=await gsWriteSids({ action:'winterReg', kind, wy, wm, wd },
+      const j=await gsWriteSids(isZero()? { action:'zeroReg', kind, wy, wm, wd, tab:ZERO_TABS.receiptTab } : { action:'winterReg', kind, wy, wm, wd },
         groups[kind], `접수대장 ${kind} 기입`,
         (n,t)=>{ out.textContent = t>1 ? `${kind} 기입 중… ${n}/${t}` : `${kind} 기입 중…`; });
       lines.push(`${kind}: 기입 ${j.written.length}${j.skipped.length?` · 건너뜀 ${j.skipped.length}`:''}${j.notFound.length?` · 없음 ${j.notFound.length}`:''}`);
     }
     out.innerHTML='✅ '+lines.join('\n');
-    STATE.winterLedger=null;   // 다음 집계는 새로 읽는다
+    setWlLedger(null);   // 다음 집계는 새로 읽는다
   }catch(e){
     out.innerHTML=`<span style="color:var(--red)">⚠ ${e.message||e}</span>\n`+(lines.length?lines.join('\n'):'');
   }finally{ _wwa.disabled=false; }
@@ -318,11 +324,12 @@ if(_wwa) _wwa.onclick=async()=>{
  * 완납전환(잔금)은 선금 때 이미 셌으므로 등록으로 세지 않는다. */
 let WINR=null;
 async function winRosterRun(date, note){
+  if(isZero()) return zeroRosterRun(date, note);
   try{
     note.textContent='접수대장·일일명단 집계 중…';
     const rows = STATE.winterLedger || (await fetchSheet('winter')).rows;
     STATE.winterLedger = rows;
-    const daily = STATE.daily && STATE.daily.winter && STATE.daily.fileDate===date
+    const daily = STATE.daily && STATE.daily.winter && STATE.daily.season===_seasonNow() && STATE.daily.fileDate===date
                 ? STATE.daily : await buildDailyFromSb(date);
     STATE.daily = daily;
 
@@ -433,6 +440,12 @@ async function winRosterRun(date, note){
 }
 
 function winDashRender(){
+  if(WINR && WINR.zero) return zeroDashRender();
+  const _zb=$R.getElementById('winZeroBox'); if(_zb) _zb.style.display='';
+  const _zj=$R.getElementById('zeroJangBox'); if(_zj) _zj.style.display='none';
+  const _t1=$R.getElementById('winDashTitle'); if(_t1) _t1.textContent='윈터 등록현황';
+  const _g1=$R.getElementById('winHero1Ghost'); if(_g1) _g1.textContent='고1';
+  const _g2=$R.getElementById('winHero2Ghost'); if(_g2) _g2.textContent='고2';
   const panel=$R.getElementById('winDash');
   const dash=$R.getElementById('dashContent');
   const empty=$R.getElementById('dashEmpty');
@@ -598,6 +611,7 @@ const _winSave=$R.getElementById('winSaveBtn');
 if(_winSave) _winSave.onclick=async()=>{
   const out=$R.getElementById('winDashOut');
   if(!WINR){ out.textContent='먼저 등록잡기를 실행하세요.'; return; }
+  if(WINR.zero) return zeroSave(out, _winSave);
   // 전일값이 없거나 누적이 음수면 저장을 막는다. 한 번 저장되면 다음날로 그대로 전파된다.
   const bad=WINR.rows.find(b=>(b.등록인원||0)<0 || (b.접수계||0)<0);
   if(WINR.noPrev || bad){
@@ -640,6 +654,7 @@ const _winDashWrite=$R.getElementById('winDashWriteBtn');
 if(_winDashWrite) _winDashWrite.onclick=async()=>{
   const out=$R.getElementById('winDashOut');
   if(!WINR){ out.textContent='먼저 등록잡기를 실행하세요.'; return; }
+  if(WINR.zero) return zeroWrite(out, _winDashWrite);
   const after=!!(CFG.openWin && WINR.date>CFG.openWin);
   _winDashWrite.disabled=true; out.textContent='기입 중…';
   try{
@@ -657,6 +672,7 @@ if(_winDashWrite) _winDashWrite.onclick=async()=>{
 // 윈터 일일명단 — 내역에 '윈터'가 들어간 건만. 정규 기수는 섞이지 않는다.
 // 구분(선금/완납/잔금)은 내역 문자열 끝에서 읽고, 성별은 접수대장에서 수험번호로 맞춘다.
 async function buildWinterDailyFromSb(date){
+  const winParseTerm = isZero() ? zeroParseTerm : _winParseTerm;   // 시즌제로는 내역 형식이 다르다
   const st=await loadSbState();
   const pays=Array.isArray(st.pays)?st.pays:[];
   const refunds=Array.isArray(st.refunds)?st.refunds:[];
@@ -696,7 +712,7 @@ async function buildWinterDailyFromSb(date){
     .map(r=>{ const w=winParseTerm(r.내역)||{};
       return { sid:norm(r.수험번호), name:r.이름, cohort:r.내역, course:w.course, kind:w.kind, jang:r.장학 };
     });
-  return { reg, ref, fileDate:date, winter:true };
+  return { reg, ref, fileDate:date, winter:true, season:_seasonNow() };
 }
 
 async function loadSbState(){
@@ -1638,7 +1654,7 @@ async function saveDaily(){
     await setDoc(doc(db,COL('daily'),dayKey(R.base,R.season)),payload);
     // 그날 raw 6블록도 누적 로그에 저장(지난 등록 보기 자동 누적)
     // ⚠ 윈터는 접수대장 기반 파서가 아직 없어 rawRows()(정규 6블록)를 쓰면 안 된다. 연결 전까지 저장 보류.
-    const _skipRaw = (R.season==='반수' || R.season==='윈터');
+    const _skipRaw = (R.season==='반수' || R.season==='윈터' || R.season==='시즌제로');
     if(!_skipRaw){ await saveRawlogDay(R.base, rawRows()); }
     toast(R.season==='윈터' ? '✅ 저장 완료 — 윈터는 누적 로그 미연결(집계만 저장됨)' : '✅ Firebase 저장 완료(공유)');
   }catch(e){
@@ -1677,7 +1693,7 @@ function _seasonNow(){ return SEASON; }
 function rawSheetName(season, year){
   const s=season||SEASON, y=year||(new Date().getFullYear());
   if(s==='반수') return y+'raw반수';
-  if(s==='윈터') return y+'raw';      // 윈터 등록시트의 raw 탭
+  if(s==='윈터'||s==='시즌제로') return y+'raw';      // 윈터·시즌제로 등록시트의 raw 탭
   return y+'raw정규';
 }
 function syncSeasonTexts(s){
@@ -1698,14 +1714,14 @@ function setSeason(s){
     el.style.display = el.dataset.seasonOnly.split(',').indexOf(s)>=0 ? '' : 'none';
   });
   // 윈터는 마스터·학생명단 개념이 없다. 접수대장이 그 역할을 한다.
-  const w = (s==='윈터');
+  const w = isWL(s);
   const gb=$R.getElementById('gsLoadBtn');
   if(gb) gb.textContent = w ? '구글시트에서 접수대장 불러오기' : '구글시트에서 마스터·접수현황 불러오기';
   const rb=$R.getElementById('rosterBtn');
   if(rb) rb.textContent = w ? '접수대장으로 등록잡기' : '학생명단으로 등록잡기';
   const inote=$R.getElementById('inputNote');
   if(inote) inote.innerHTML = w
-    ? '윈터: <b>일일명단</b> + <b>접수대장</b>을 불러온 뒤 <b>접수대장으로 등록잡기</b>를 누르세요.'
+    ? `${s}: <b>일일명단</b> + <b>접수대장</b>을 불러온 뒤 <b>접수대장으로 등록잡기</b>를 누르세요.${s==='시즌제로'?' 유시험 합격은 위의 칸에 직접 넣습니다.':''}`
     : '권장: 자료 불러온 뒤 <b>학생명단으로 등록잡기</b> — 편성·재등록·미납을 한 번에 계산합니다.';
   $R.querySelectorAll('#loadStatus .stled').forEach(el=>{
     const k=el.dataset.k;
@@ -1714,18 +1730,19 @@ function setSeason(s){
     if(!w && k==='master') el.lastChild.textContent=' 마스터·접수현황';
   });
   const wd=$R.getElementById('winDash');
-  if(wd && s!=='윈터') wd.style.display='none';
+  if(wd && !isWL(s)) wd.style.display='none';
   const wh=$R.getElementById('winHero');
-  if(wh && s!=='윈터') wh.style.display='none';
+  if(wh && !isWL(s)) wh.style.display='none';
   const wt=$R.getElementById('winTiles');
-  if(wt && s!=='윈터') wt.style.display='none';
+  if(wt && !isWL(s)) wt.style.display='none';
+  if(s==='시즌제로') loadZeroTabs();
   syncSeasonTexts(s);
 }
-function RLPFX(season){ return (season||_seasonNow())==='윈터' ? 'winter_' : ''; }
+function RLPFX(season){ const s=season||_seasonNow(); return s==='윈터' ? 'winter_' : s==='시즌제로' ? 'zero_' : ''; }
 function RLID(date, season){ return RLPFX(season)+date; }
 // analysis·config 문서도 같은 규칙. 정규·반수는 기존 ID 그대로(마이그레이션 없음).
 function NSID(id, season){ return RLPFX(season)+id; }
-const RLC=()=>LK('rawlogcache'+(RLPFX()?'_winter':''));
+const RLC=()=>LK('rawlogcache'+(RLPFX()==='winter_'?'_winter':RLPFX()==='zero_'?'_zero':''));
 function _rlcLoad(){ const _m=(window.__qsaRawlogMem||{})[RLC()]; if(_m) return _m; try{ const j=JSON.parse(localStorage.getItem(RLC())||'null');
   return (j&&j.byDate)?j:null; }catch(e){ return null; } }
 // full: 전량 조회로 만들어진 캐시인지. false/없음이면 다음 로드에서 전량 재조회한다.
@@ -1878,6 +1895,25 @@ $R.getElementById('cfgBillMonth').addEventListener('input',syncBaselineFields);
  * 날짜 표기가 열마다 달라('10월 13일(월)' / '10/13(월)' / Date / 'YYYY. M. D') 전부 받는다.
  * 시즌이 해를 넘기므로(10월~이듬해 1월) 개강일 연도를 기준으로 연도를 정한다. */
 const WIN_COURSES=['고1 과정','고2 과정'];
+// ── 시즌제로 (윈터와 같은 흐름: 접수대장 + 경영지원 일일명단) ──
+const ZERO_COURSES=['우선선발 전형','선착순 전형','수학만 전형','특별 전형','유시험 전형'];
+const ZERO_RECEIPT=['우선선발 전형','선착순 전형','특별 전형','유시험 전형'];
+const ZERO_JANG=['수100+기100','수100+기50','수100+독100','수100','수85','수50','수30','수10'];
+const ZERO_RAW_COLS=['날짜','구분','학년','계열','반','접수','접수 계',
+  '등록-남','환불-남','등록-여','환불-여','합격','합격계','등록인원','누적남','누적여','작성자','장학등록','장학환불'];
+let ZERO_TABS={ receiptTab:'접수등록대장', reportTab:'2027Zero', rawTab:'2027raw' };
+const isZero=()=>_seasonNow()==='시즌제로';
+const isWL=s=>['윈터','시즌제로'].includes(s||_seasonNow());
+// 내역 → 시즌제로 여부·구분 (전형은 내역에 없으므로 접수대장에서 수험번호로 붙인다)
+function zeroParseTerm(term){
+  const t=String(term||'');
+  if(/윈터/.test(t) || !/시즌\s*(제로|zero)|season\s*zero/i.test(t)) return null;
+  const mk=t.match(/_\s*(선금|잔금|완납)/);
+  return { course:'', kind: mk? mk[1] : '', raw:t };
+}
+const wlLedger=()=> isZero()? STATE.zeroLedger : STATE.winterLedger;
+const setWlLedger=v=>{ if(isZero()) STATE.zeroLedger=v; else STATE.winterLedger=v; };
+const wlWhich=()=> isZero()? 'zero' : 'winter';
 // 윈터 rawlog 열 — packRows/unpackRows 가 배열만 다루므로 순서가 곧 스키마다.
 const WIN_RAW_COLS=['날짜','구분','학년','계열','반','접수','접수 계',
   '등록-남','환불-남','등록-여','환불-여','완납','완납계','등록인원','누적남','누적여','작성자'];
@@ -1886,9 +1922,10 @@ const WIN_IX=(()=>{ const o={}; WIN_RAW_COLS.forEach((c,i)=>o[c]=i); return o; }
 const WIN_RAW_COLS_V1=['날짜','구분','학년','계열','반','접수','접수 계',
   '등록-남','환불-남','등록-여','환불-여','완납계','등록인원','누적남','누적여','작성자'];
 // 값은 반드시 '열 이름'으로 꺼낸다. 인덱스를 직접 쓰면 스키마가 바뀔 때 조용히 어긋난다.
+function _wlCols(row){ return row.length===ZERO_RAW_COLS.length ? ZERO_RAW_COLS : row.length===WIN_RAW_COLS_V1.length ? WIN_RAW_COLS_V1 : WIN_RAW_COLS; }
 function winGet(row, name){
   if(!Array.isArray(row)) return 0;
-  const cols = (row.length===WIN_RAW_COLS_V1.length) ? WIN_RAW_COLS_V1 : WIN_RAW_COLS;
+  const cols = _wlCols(row);
   const i = cols.indexOf(name);
   if(i<0) return 0;
   const n = parseInt(row[i]);
@@ -1896,7 +1933,7 @@ function winGet(row, name){
 }
 function winCourseOf(row){
   if(!Array.isArray(row)) return '';
-  const cols = (row.length===WIN_RAW_COLS_V1.length) ? WIN_RAW_COLS_V1 : WIN_RAW_COLS;
+  const cols = _wlCols(row);
   return String(row[cols.indexOf('학년')]||'').trim();
 }
 const _wn = x => String(x==null?'':x).replace(/\s/g,'');
@@ -1987,7 +2024,7 @@ if(_winRegBtn) _winRegBtn.onclick=async()=>{
   _winRegBtn.disabled=true; out.textContent='기입 중…';
   try{
     const kind=$R.getElementById('winRegKind').value;
-    const j=await gsWriteSids({ action:'winterReg', kind, wy, wm, wd }, sids, '윈터 등록 기입',
+    const j=await gsWriteSids(isZero()? { action:'zeroReg', kind, wy, wm, wd, tab:ZERO_TABS.receiptTab } : { action:'winterReg', kind, wy, wm, wd }, sids, '접수대장 기입',
       (n,t)=>{ if(t>1) out.textContent=`기입 중… ${n}/${t}`; });
     const part=[];
     if(j.written.length)  part.push(`기입 <b>${j.written.length}</b>건 (${j.written.join(', ')})`);
@@ -2005,7 +2042,7 @@ if(_winBtn) _winBtn.onclick=async()=>{
   const out=$R.getElementById('winTestOut');
   _winBtn.disabled=true; out.textContent='확인 중…';
   const lines=[];
-  for(const [which,label] of [['winter','접수대장'],['winterReport','등록대장']]){
+  for(const [which,label] of (isZero()? [['zero','시즌제로 접수대장']] : [['winter','접수대장'],['winterReport','등록대장']])){
     try{
       const j=await fetchSheet(which);
       const hdr=(j.rows&&j.rows[0])?j.rows[0].filter(x=>String(x||'').trim()).length:0;
@@ -2123,6 +2160,7 @@ function openDateOf(season){
   const s=season||$R.getElementById('season').value;
   if(s==='정규') return CFG.openReg||'';
   if(s==='윈터') return CFG.openWin||'';
+  if(s==='시즌제로') return CFG.openZero||'';
   return CFG.openBan||'';
 }
 function updateSplitTag(){
@@ -2178,7 +2216,7 @@ $R.getElementById('rosterBtn').onclick=async()=>{
   const note=$R.getElementById('gsNote');
   const date=$R.getElementById('baseDate').value;
   if(!date){ toast('기준 날짜를 먼저 선택하세요'); return; }
-  if(_seasonNow()==='윈터'){ return winRosterRun(date, note); }
+  if(isWL()){ return winRosterRun(date, note); }
   if(!(parseInt(CFG.billMonth)||0)){ toast('설정에서 현재 집계월을 먼저 지정하세요'); switchTab('settings'); return; }
   note.textContent='구글시트에서 학생명단·접수현황 불러오는 중…';
   try{
@@ -2466,11 +2504,11 @@ $R.getElementById('sbDailyBtn').onclick=async()=>{
 $R.getElementById('gsLoadBtn').onclick=async()=>{
   const note=$R.getElementById('gsNote');
   note.textContent='구글시트에서 불러오는 중…';
-  if(_seasonNow()==='윈터'){
-    // 윈터는 마스터가 없다. 접수대장이 명단이자 접수현황 소스.
+  if(isWL()){
+    // 윈터·시즌제로는 마스터가 없다. 접수대장이 명단이자 접수현황 소스.
     try{
-      const j=await fetchSheet('winter');
-      STATE.winterLedger=j.rows;
+      const j=await fetchSheet(wlWhich());
+      setWlLedger(j.rows);
       setLed('master');
       note.innerHTML=`✅ 접수대장 ${j.sheet} ${j.count}행 불러옴`;
       toast('✅ 접수대장 불러오기 완료');
@@ -2664,6 +2702,279 @@ function buildCumulativeResult(date){
 }
 // 지난 등록 보기 — 탭 내부 자체 렌더 (두 축 표 + 대조)
 // 윈터 지난 등록 보기 — 정규와 같은 방식. 선택일까지 일별 증감을 처음부터 누적한다.
+
+/* ===================================================================
+ * 시즌제로 — 윈터와 같은 흐름. 축은 '전형'(접수대장 전형방법), 접수·합격·장학이 더 있다.
+ * =================================================================== */
+async function loadZeroTabs(){
+  try{ const c=await getDoc(doc(db,COL('config'),'zero_sheets')); if(c.exists()) ZERO_TABS={...ZERO_TABS, ...c.data()}; }catch(e){}
+  const f=(id,v)=>{ const el=$R.getElementById(id); if(el) el.value=v||''; };
+  f('zeroTabReceipt',ZERO_TABS.receiptTab); f('zeroTabReport',ZERO_TABS.reportTab); f('zeroTabRaw',ZERO_TABS.rawTab);
+}
+const _ztSave=$R.getElementById('zeroTabSave');
+if(_ztSave) _ztSave.onclick=async()=>{
+  const g=(id,d)=>($R.getElementById(id).value||'').trim()||d;
+  ZERO_TABS={ receiptTab:g('zeroTabReceipt','접수등록대장'), reportTab:g('zeroTabReport','2027Zero'), rawTab:g('zeroTabRaw','2027raw') };
+  try{ await setDoc(doc(db,COL('config'),'zero_sheets'), {...ZERO_TABS, updatedAt:Date.now()});
+    $R.getElementById('zeroTabOut').textContent='✅ 저장됨'; STATE.zeroLedger=null; }
+  catch(e){ $R.getElementById('zeroTabOut').textContent='⚠ '+(e.code||e.message); }
+};
+
+async function zeroRosterRun(date, note){
+  try{
+    note.textContent='접수대장·일일명단 집계 중…';
+    const rows = STATE.zeroLedger || (await fetchSheet('zero')).rows;
+    STATE.zeroLedger = rows;
+    const daily = (STATE.daily && STATE.daily.season==='시즌제로' && STATE.daily.fileDate===date) ? STATE.daily : await buildDailyFromSb(date);
+    STATE.daily = daily;
+    const hdr=(rows[0]||[]).map(_wn), ix=n=>hdr.indexOf(_wn(n));
+    const Ix={ sid:ix('수험번호'), 접수:ix('접수현황입력일'), 과정:ix('전형방법'), 성별:ix('성별'), 선금:ix('1차(1월)분'), 장학:ix('장학여부') };
+    const miss=Object.keys(Ix).filter(k=>Ix[k]<0);
+    if(miss.length) throw new Error('접수대장 열 없음: '+miss.join(', '));
+    const sy=+String(date).slice(0,4);
+    const jangOf=v=>{ const k=_wn(v); return ZERO_JANG.find(j=>_wn(j)===k)||''; };
+    const out={}; ZERO_COURSES.forEach(c=>out[c]={course:c,jubsu:0,hab:0,regM:0,regF:0,refM:0,refF:0,fullM:0,fullF:0});
+    const jang={}; ZERO_JANG.forEach(j=>jang[j]={label:j,jubsu:0,reg:0,ref:0});
+    const info={}, unknownJh=new Set(), unknownJang=new Set();
+    for(let r=1;r<rows.length;r++){
+      const row=rows[r]||[];
+      const sid=String(row[Ix.sid]==null?'':row[Ix.sid]).replace(/\s/g,''); if(!sid) continue;
+      let course=String(row[Ix.과정]||'').trim(); if(/수학만/.test(course)) course='수학만 전형';
+      const jv=String(row[Ix.장학]||'').trim(), jl=jangOf(jv); if(jv && !jl) unknownJang.add(jv);
+      info[sid]={ course, sex:String(row[Ix.성별]||'').trim()==='남'?'M':'F', pre:winYmd(row[Ix.선금],sy), jang:jl };
+      if(winYmd(row[Ix.접수],sy)===date){
+        if(out[course]) out[course].jubsu++; else if(course) unknownJh.add(course);
+        if(jl) jang[jl].jubsu++;
+      }
+    }
+    const 미매칭=[], 기등록=[];
+    const bump=(sid, field)=>{
+      const f=info[sid]; if(!f){ 미매칭.push(sid); return null; }
+      if(!out[f.course]){ unknownJh.add(f.course||'(빈 전형)'); return null; }
+      out[f.course][field+f.sex]++; return f;
+    };
+    daily.reg.forEach(x=>{
+      if(x.kind==='잔금') return;                                   // 완납전환 — 등록 아님
+      const f0=info[x.sid];
+      if(f0 && f0.pre && f0.pre < date){ 기등록.push(`${x.sid}${x.name?' '+x.name:''}(${f0.pre.slice(5).replace('-','/')} 등록)`); return; }
+      const f=bump(x.sid,'reg'); if(f && f.jang) jang[f.jang].reg++;
+    });
+    daily.ref.forEach(x=>{ const f=bump(x.sid,'ref'); if(f && f.jang) jang[f.jang].ref++; });
+    const habIn=Math.max(0, parseInt(($R.getElementById('zeroHab')||{}).value)||0);
+    ZERO_COURSES.forEach(c=>{ out[c].hab = ZERO_RECEIPT.includes(c) ? (c==='유시험 전형' ? habIn : out[c].jubsu) : 0; });
+
+    // 전일값 — 저장된 날짜 전부의 누적 (윈터와 같은 방식)
+    let noPrev=true, prevDate=null, prevAgg=null, usedDates=[];
+    try{ await loadRawlogAll(true); }catch(e){ console.warn('rawlog 강제 새로고침 실패 — 캐시로 진행', e); }
+    try{
+      if(!HIST.dates.length) await loadRawlogAll();
+      const cand=HIST.dates.filter(d=>d<date).sort();
+      if(cand.length){ prevDate=cand[cand.length-1]; prevAgg=buildZeroHist(prevDate); usedDates=HIST.dates.filter(d=>d<=prevDate).sort(); noPrev=false; }
+    }catch(e){ noPrev=true; prevDate=null; prevAgg=null; usedDates=[]; }
+    ZERO_COURSES.forEach(c=>{
+      const b=out[c], p=(prevAgg&&prevAgg.rows.find(x=>x.course===c))||{};
+      b.전일등록=p.등록인원||0; b.전일접수=p.jubsu||0; b.전일합격=p.hab||0;
+      b.등록인원=b.전일등록+(b.regM+b.regF)-(b.refM+b.refF);
+      b.접수계=b.전일접수+b.jubsu; b.합격계=b.전일합격+b.hab;
+      b.누적남=(p.누적남||0)+b.regM-b.refM; b.누적여=(p.누적여||0)+b.regF-b.refF;
+    });
+    ZERO_JANG.forEach(j=>{
+      const b=jang[j], p=(prevAgg&&prevAgg.jang[j])||{};
+      b.전일접수=p.jubsu||0; b.전일등록=p.계||0; b.접수계=b.전일접수+b.jubsu; b.계=b.전일등록+b.reg-b.ref;
+    });
+    const st=await loadSbState().catch(()=>({}));
+    const terms=[...new Set((st.pays||[]).map(p=>String(p.내역||'')).filter(t=>zeroParseTerm(t)))];
+    WINR={ zero:true, date, rows:ZERO_COURSES.map(c=>out[c]), jang:ZERO_JANG.map(j=>jang[j]),
+           미매칭, 기등록, noPrev, prevDate:noPrev?null:prevDate, usedDates,
+           unknownJh:[...unknownJh], unknownJang:[...unknownJang], terms };
+    winDashRender();
+    note.innerHTML=`✅ 접수대장 ${rows.length-1}행 · 일일명단 등록 ${daily.reg.length} · 환불 ${daily.ref.length} 집계 완료`
+      + (기등록.length?` <span style="color:var(--gold)">(이미 등록된 사람 ${기등록.length}건 제외)</span>`:'')
+      + (미매칭.length?` <span style="color:var(--red)">(접수대장에 없는 수험번호 ${미매칭.length}건: ${미매칭.join(', ')})</span>`:'');
+    switchTab('dash');
+  }catch(e){
+    console.error(e);
+    note.innerHTML=`<span style="color:var(--red)">⚠ ${e.message||e}</span>`;
+  }
+}
+
+function buildZeroHist(date){
+  const out={}; ZERO_COURSES.forEach(c=>out[c]={course:c,jubsu:0,hab:0,regM:0,refM:0,regF:0,refF:0,
+    dJubsu:0,dHab:0,dRegM:0,dRefM:0,dRegF:0,dRefF:0});
+  const jang={}; ZERO_JANG.forEach(j=>jang[j]={jubsu:0,계:0,dJubsu:0,dReg:0,dRef:0});
+  const n=v=>parseInt(v)||0;
+  for(const d of HIST.dates.filter(x=>x<=date)){
+    for(const r of ((HIST.byDate[d]&&HIST.byDate[d].rows)||[])){
+      if(!Array.isArray(r)) continue;
+      const c=winCourseOf(r);
+      if(String(r[1]).trim()==='장학'){
+        const j=jang[c]; if(!j) continue;
+        const jb=n(winGet(r,'접수')), rg=n(winGet(r,'장학등록')), rf=Math.abs(n(winGet(r,'장학환불')));
+        j.jubsu+=jb; j.계+=rg-rf; if(d===date){ j.dJubsu=jb; j.dReg=rg; j.dRef=rf; }
+        continue;
+      }
+      const b=out[c]; if(!b) continue;
+      const jb=n(winGet(r,'접수')), hb=n(winGet(r,'합격')), rm=n(winGet(r,'등록-남')), fm=Math.abs(n(winGet(r,'환불-남')));
+      const rf=n(winGet(r,'등록-여')), ff=Math.abs(n(winGet(r,'환불-여')));
+      b.jubsu+=jb; b.hab+=hb; b.regM+=rm; b.refM+=fm; b.regF+=rf; b.refF+=ff;
+      if(d===date){ b.dJubsu=jb; b.dHab=hb; b.dRegM=rm; b.dRefM=fm; b.dRegF=rf; b.dRefF=ff; }
+    }
+  }
+  ZERO_COURSES.forEach(c=>{ const b=out[c]; b.등록인원=b.regM+b.regF-b.refM-b.refF; b.누적남=b.regM-b.refM; b.누적여=b.regF-b.refF; });
+  return { date, rows:ZERO_COURSES.map(c=>out[c]), jang };
+}
+
+function _zeroJangTable(list, hist){
+  const neg=v=>v?`<b>${-v}</b>`:'';
+  return `<table class="tbl winTbl"><thead><tr><th>장학 구분</th><th class="grp">${hist?'접수 계':'전일접수'}</th>${hist?'':'<th>접수</th><th>접수 계</th><th class="grp">전일등록</th>'}<th>${hist?'그날 등록':'등록'}</th><th>${hist?'그날 환불':'환불'}</th><th class="grp">장학 계</th></tr></thead><tbody>`
+    + list.map(b=>hist
+      ? `<tr><td><b>${b.label}</b></td><td class="mono grp">${b.jubsu}</td><td class="mono">${b.dReg||''}</td><td class="mono ${b.dRef?'neg':''}">${neg(b.dRef)}</td><td class="mono grp"><b>${b.계}</b></td></tr>`
+      : `<tr><td><b>${b.label}</b></td><td class="mono grp">${b.전일접수}</td><td class="mono">${b.jubsu||''}</td><td class="mono">${b.접수계}</td><td class="mono grp">${b.전일등록}</td><td class="mono">${b.reg||''}</td><td class="mono ${b.ref?'neg':''}">${neg(b.ref)}</td><td class="mono grp"><b>${b.계}</b></td></tr>`).join('')
+    + `</tbody></table>`;
+}
+
+function zeroDashRender(){
+  const panel=$R.getElementById('winDash'), dash=$R.getElementById('dashContent'), empty=$R.getElementById('dashEmpty');
+  panel.style.display='block'; if(dash) dash.style.display='none'; if(empty) empty.style.display='none';
+  $R.getElementById('winDashTitle').textContent='시즌제로 등록현황';
+  $R.getElementById('winDashDesc').textContent='접수·합격·장학 접수는 접수대장, 등록·환불은 경영지원 일일명단 기준입니다. 전형·성별·장학은 수험번호로 접수대장과 맞춥니다.';
+  $R.getElementById('winZeroBox').style.display='none';
+  const T={jubsu:0,hab:0,regM:0,regF:0,refM:0,refF:0,전일등록:0,등록인원:0,접수계:0,합격계:0,누적남:0,누적여:0};
+  WINR.rows.forEach(b=>{ for(const k in T) T[k]+=(b[k]||0); });
+  const J={reg:0,ref:0,계:0,접수계:0}; WINR.jang.forEach(b=>{ J.reg+=b.reg; J.ref+=b.ref; J.계+=b.계; J.접수계+=b.접수계; });
+
+  // 큰 카드: 시즌제로 전체 / 장학
+  const hero=$R.getElementById('winHero'); if(hero) hero.style.display='';
+  $R.getElementById('winHero1Ghost').textContent='ZERO';
+  $R.getElementById('winHero2Ghost').textContent='장학';
+  $R.getElementById('winHero1Reg').textContent=T.regM+T.regF;
+  $R.getElementById('winHero1Ref').textContent=T.refM+T.refF;
+  $R.getElementById('winHero1Mini').innerHTML=`<div class="hp">등록인원<b>${T.등록인원}</b></div><div class="hp">접수 계<b>${T.접수계}</b></div><div class="hp">합격 계<b>${T.합격계}</b></div><div class="hp">남/여<b>${T.누적남}/${T.누적여}</b></div>`;
+  $R.getElementById('winHero2Reg').textContent=J.reg;
+  $R.getElementById('winHero2Ref').textContent=J.ref;
+  $R.getElementById('winHero2Mini').innerHTML=`<div class="hp">장학 계<b>${J.계}</b></div><div class="hp">장학 접수 계<b>${J.접수계}</b></div>`;
+
+  const tile=(lab,val,sub,cls)=>`<div class="stat ${cls||''}"><div class="v">${val}</div><div class="l">${lab}${sub?` · ${sub}`:''}</div></div>`;
+  const tiles=$R.getElementById('winTiles'); tiles.style.display='';
+  tiles.innerHTML = tile('시즌제로 총 등록인원', T.등록인원, `남 ${T.누적남} · 여 ${T.누적여}`, 't')
+    + tile('총 접수', T.접수계, '', 'y') + tile('총 합격', T.합격계, '', 'g') + tile('장학 계', J.계, '', 'g');
+
+  const neg=v=>v?`<b>${-v}</b>`:'';
+  const tr=WINR.rows.map(b=>`<tr>
+      <td><b>${b.course}</b></td>
+      <td class="mono grp">${b.접수계}</td><td class="mono">${b.합격계}</td>
+      <td class="mono grp">${WINR.noPrev?'–':b.전일등록}</td>
+      <td class="mono">${(b.regM+b.regF)||''}</td>
+      <td class="mono ${(b.refM+b.refF)?'neg':''}">${neg(b.refM+b.refF)}</td>
+      <td class="mono grp">${b.regM||''}</td><td class="mono ${b.refM?'neg':''}">${neg(b.refM)}</td>
+      <td class="mono">${b.regF||''}</td><td class="mono ${b.refF?'neg':''}">${neg(b.refF)}</td>
+      <td class="mono grp"><b>${b.등록인원}</b></td><td class="mono">${b.누적남}/${b.누적여}</td></tr>`).join('');
+  $R.getElementById('winDashTable').innerHTML=
+    `<table class="tbl winTbl"><thead>
+      <tr class="grphead"><th></th><th class="grp" colspan="2">접수 · 합격</th><th class="grp" colspan="3">당일 증감</th><th class="grp" colspan="4">성별</th><th class="grp" colspan="2">누적</th></tr>
+      <tr><th>전형</th><th class="grp">접수 계</th><th>합격 계</th><th class="grp">전일등록</th><th>금일등록</th><th>금일환불</th>
+      <th class="grp">남자 등록</th><th>남자 환불</th><th>여자 등록</th><th>여자 환불</th><th class="grp">등록인원</th><th>남/여</th></tr></thead>
+      <tbody>${tr}
+      <tr class="sum"><td><b>소계</b></td><td class="mono grp">${T.접수계}</td><td class="mono">${T.합격계}</td>
+        <td class="mono grp">${WINR.noPrev?'–':T.전일등록}</td><td class="mono"><b>${T.regM+T.regF}</b></td>
+        <td class="mono ${(T.refM+T.refF)?'neg':''}">${neg(T.refM+T.refF)||'<b>0</b>'}</td>
+        <td class="mono grp"><b>${T.regM}</b></td><td class="mono ${T.refM?'neg':''}">${neg(T.refM)||'<b>0</b>'}</td>
+        <td class="mono"><b>${T.regF}</b></td><td class="mono ${T.refF?'neg':''}">${neg(T.refF)||'<b>0</b>'}</td>
+        <td class="mono grp"><b>${T.등록인원}</b></td><td class="mono">${T.누적남}/${T.누적여}</td></tr>
+      </tbody></table>`;
+  const zj=$R.getElementById('zeroJangBox'); zj.style.display='';
+  zj.innerHTML=`<div class="note" style="font-weight:700;color:var(--ink);margin:18px 0 6px">장학생 현황</div><div class="tablewrap">${_zeroJangTable(WINR.jang,false)}</div>`;
+
+  const warns=[];
+  if(WINR.noPrev) warns.push(`<div class="note" style="color:var(--red)">전일 저장본이 없어 전일값을 0으로 잡았습니다. 매일 <b>현황 저장</b>을 눌러야 다음날로 이어집니다.</div>`);
+  if(WINR.기등록.length) warns.push(`<div class="note" style="background:var(--gold-soft);border:1px solid rgba(169,120,27,.35);border-radius:11px;padding:10px 13px;color:var(--gold)">접수대장에 이미 등록일이 있어 <b>금일등록에서 제외</b>한 ${WINR.기등록.length}건 — ${WINR.기등록.join(' · ')}</div>`);
+  if(WINR.unknownJh.length) warns.push(`<div class="note" style="color:var(--red)">표에 없는 전형: ${WINR.unknownJh.join(', ')}</div>`);
+  if(WINR.unknownJang.length) warns.push(`<div class="note" style="color:var(--red)">장학 구분을 못 맞춘 값: ${WINR.unknownJang.join(', ')} — 2027Zero의 장학 구분 이름과 같아야 셉니다</div>`);
+  warns.push(`<div class="note">시즌제로로 잡힌 경영지원 내역: ${WINR.terms.length?WINR.terms.join(' / '):'<span style="color:var(--red)">없음 — 내역 이름이 다르면 알려주세요</span>'}${WINR.usedDates.length?` · 전일값 근거 ${WINR.usedDates.length}일 (${WINR.usedDates[0].slice(5).replace('-','/')} ~ ${WINR.usedDates[WINR.usedDates.length-1].slice(5).replace('-','/')})`:''}</div>`);
+  $R.getElementById('winWarn').innerHTML=warns.join('');
+  $R.getElementById('winDashNote').innerHTML=`${WINR.date} · 개강전 등록`
+    + (WINR.prevDate ? ` · 전일값 기준 ${WINR.prevDate.slice(5).replace('-','/')}` : ` · <span style="color:var(--red);font-weight:700">전일값 없음</span>`);
+  const reg=T.regM+T.regF, ref=T.refM+T.refF;
+  WINR.report={ 금일등록:reg, 금일환불:ref };
+  const md=WINR.date.slice(5).replace('-','/').replace(/^0/,'');
+  $R.getElementById('winReportTable').innerHTML=
+    `<thead><tr><th>날짜</th><th>전일등록</th><th>금일등록</th><th>금일환불</th><th>등록인원</th></tr></thead>
+     <tbody><tr><td class="mono">${md}</td><td class="mono muted">시트 수식</td>
+       <td class="mono"><b>${reg}</b></td><td class="mono ${ref?'neg':''}"><b>${ref?-ref:0}</b></td>
+       <td class="mono muted">시트 수식</td></tr></tbody>`;
+}
+
+function _zeroRowsForSave(){
+  const writer=($R.getElementById('writer').value||CFG.writer||'');
+  const rows=WINR.rows.map(b=>[WINR.date,'개강전',b.course,'공통','', b.jubsu,b.접수계, b.regM,b.refM?-b.refM:0, b.regF,b.refF?-b.refF:0,
+    b.hab,b.합격계, b.등록인원,b.누적남,b.누적여, writer, 0,0]);
+  WINR.jang.forEach(j=>rows.push([WINR.date,'장학',j.label,'','', j.jubsu,j.접수계, 0,0,0,0, 0,0, 0,0,0, writer, j.reg, j.ref?-j.ref:0]));
+  return rows;
+}
+async function zeroSave(out, btn){
+  const bad=WINR.rows.find(b=>(b.등록인원||0)<0 || (b.접수계||0)<0);
+  if(bad){ out.innerHTML=`<span style="color:var(--red)">⚠ 저장 중단 — ${bad.course} 누적이 음수입니다(등록인원 ${bad.등록인원}). ‘전일 불러오기’ 뒤 다시 등록잡기 하세요.</span>`; return; }
+  if(WINR.noPrev && !confirm('전일 저장본이 없습니다. 첫날이 맞으면 확인을 누르세요.')) return;
+  btn.disabled=true; out.textContent='저장 중…';
+  try{ await saveRawlogDay(WINR.date, _zeroRowsForSave()); out.innerHTML='✅ 현황 저장 완료 — 지난 등록 보기에 누적됩니다'; toast('✅ 저장 완료'); }
+  catch(e){ out.innerHTML=`<span style="color:var(--red)">⚠ 저장 실패: ${e.message||e}</span>`; }
+  finally{ btn.disabled=false; }
+}
+async function zeroWrite(out, btn){
+  if(!confirm(`${WINR.date} 집계를 ${ZERO_TABS.reportTab} 시트에 기입하고 ${ZERO_TABS.rawTab}에 그날 줄을 추가합니다.\n같은 날짜는 두 번 기입되지 않습니다. 진행할까요?`)) return;
+  btn.disabled=true; out.textContent='기입 중…';
+  try{
+    const writer=($R.getElementById('writer').value||CFG.writer||'');
+    const by=c=>WINR.rows.find(b=>b.course===c)||{};
+    const raw=[];
+    WINR.rows.forEach(b=>raw.push([WINR.date,'개강전',b.course,'공통','','', b.jubsu||'', b.접수계||'', (b.regM+b.regF)||'', (b.refM+b.refF)?-(b.refM+b.refF):'', b.hab||'', b.regM||'', b.refM?-b.refM:'', b.regF||'', b.refF?-b.refF:'', writer,'','','']));
+    WINR.jang.forEach(j=>raw.push([WINR.date,'장학',j.label,'','','','','','','','','','','','',writer, j.jubsu||'', j.reg||'', j.ref?-j.ref:'']));
+    const j=await gsWrite({ action:'zeroEnroll', date:WINR.date, tab:ZERO_TABS.reportTab, rawTab:ZERO_TABS.rawTab, writer,
+      receipt:ZERO_RECEIPT.map(c=>({ jh:c, jubsu:by(c).jubsu||0, hab:c==='유시험 전형'?(by(c).hab||0):undefined })),
+      pre:WINR.rows.map(b=>({ jh:b.course, regM:b.regM, refM:b.refM, regF:b.regF, refF:b.refF })),
+      jang:WINR.jang.map(x=>({ label:x.label, jubsu:x.jubsu, reg:x.reg, ref:x.ref })), raw }, '시즌제로 등록현황 기입');
+    out.innerHTML=`✅ ${j.sheet} 기입 완료 — 접수 ${j.done.receipt.length} · 개강전 ${j.done.pre.length} · 장학 ${j.done.jang.length}행`
+      + `<br>📄 ${j.rawTab}에 ${j.rawRows}줄 추가`
+      + (j.missing&&j.missing.length?`<br><span style="color:var(--red)">못 찾은 행: ${j.missing.join(', ')}</span>`:'')
+      + `<br>이어서 <b>현황 저장(공유)</b>을 눌러야 다음날 전일값으로 이어집니다.`;
+  }catch(e){ out.innerHTML=`<span style="color:var(--red);white-space:pre-wrap">⚠ ${e.message||e}</span>`; }
+  finally{ btn.disabled=false; }
+}
+
+function renderZeroHist(H){
+  const T={jubsu:0,hab:0,등록인원:0,누적남:0,누적여:0,dRegM:0,dRefM:0,dRegF:0,dRefF:0};
+  H.rows.forEach(b=>{ for(const k in T) T[k]+=(b[k]||0); });
+  const dReg=T.dRegM+T.dRegF, dRef=T.dRefM+T.dRefF;
+  const cell=v=>`<td class="mono">${v||''}</td>`, gcell=v=>`<td class="mono grp">${v||''}</td>`;
+  const tr=H.rows.map(b=>`<tr><td><b>${b.course}</b></td>${gcell(b.jubsu)}${cell(b.hab)}${gcell(b.dRegM+b.dRegF)}
+    <td class="mono ${(b.dRefM+b.dRefF)?'neg':''}">${(b.dRefM+b.dRefF)?-(b.dRefM+b.dRefF):''}</td>
+    ${gcell(b.dRegM)}<td class="mono ${b.dRefM?'neg':''}">${b.dRefM?-b.dRefM:''}</td>
+    ${cell(b.dRegF)}<td class="mono ${b.dRefF?'neg':''}">${b.dRefF?-b.dRefF:''}</td>
+    <td class="mono grp"><b>${b.등록인원}</b></td><td class="mono">${b.누적남}/${b.누적여}</td></tr>`).join('');
+  const st=(cls,v,l)=>`<div class="stat ${cls}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  const jl=ZERO_JANG.map(j=>({label:j,...H.jang[j]}));
+  $R.getElementById('histBody').innerHTML=`
+    <div class="card">
+      <h3><span class="pin"></span> ${H.date} 현황 <span class="tag pre">시즌제로 · 누적</span></h3>
+      <div class="desc">선택일까지 누적 반영 · 큰 숫자는 그날 증감입니다.</div>
+      <div class="stats" style="margin:14px 0 18px">
+        ${st('g',dReg,'그날 등록')}${st('r',dRef,'그날 환불')}${st('t',T.등록인원,'등록인원(누적)')}${st('y',T.jubsu,'접수 계(누적)')}${st('',T.hab,'합격 계(누적)')}
+      </div>
+      <div class="tablewrap"><table class="tbl winTbl"><thead>
+        <tr><th>전형</th><th class="grp">접수 계</th><th>합격 계</th><th class="grp">금일등록</th><th>금일환불</th>
+        <th class="grp">남자 등록</th><th>남자 환불</th><th>여자 등록</th><th>여자 환불</th><th class="grp">등록인원</th><th>남/여</th></tr></thead>
+        <tbody>${tr}
+        <tr class="sum"><td><b>소계</b></td>${gcell(T.jubsu)}${cell(T.hab)}<td class="mono grp"><b>${dReg}</b></td>
+          <td class="mono ${dRef?'neg':''}"><b>${dRef?-dRef:0}</b></td>
+          <td class="mono grp"><b>${T.dRegM}</b></td><td class="mono ${T.dRefM?'neg':''}"><b>${T.dRefM?-T.dRefM:0}</b></td>
+          <td class="mono"><b>${T.dRegF}</b></td><td class="mono ${T.dRefF?'neg':''}"><b>${T.dRefF?-T.dRefF:0}</b></td>
+          <td class="mono grp"><b>${T.등록인원}</b></td><td class="mono">${T.누적남}/${T.누적여}</td></tr>
+        </tbody></table></div>
+      <div class="note" style="font-weight:700;color:var(--ink);margin:18px 0 6px">장학생 현황</div>
+      <div class="tablewrap">${_zeroJangTable(jl,true)}</div>
+    </div>`;
+}
+
 function buildWinterHist(date){
   const out={}; WIN_COURSES.forEach(c=>out[c]={course:c,jubsu:0,regM:0,refM:0,regF:0,refF:0,full:0,
     dJubsu:0,dRegM:0,dRefM:0,dRegF:0,dRefF:0,dFull:0});
@@ -2787,6 +3098,7 @@ function renderHist(R){
         const sn=wb.SheetNames.find(n=>n.includes('raw정규'))||wb.SheetNames[0];
         rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:'',raw:false,cellDates:true});
       }
+      if(isZero()){ toast('시즌제로는 매일 ‘현황 저장’으로 쌓입니다(시트 업로드는 아직 지원하지 않음)'); return; }
       HIST.byDate = _seasonNow()==='윈터' ? parseWinterRawLog(rows) : parseRawLog(rows);
       HIST.dates=Object.keys(HIST.byDate).sort();
       if(!HIST.dates.length){ toast('raw 로그에서 날짜를 못 찾았어요'); return; }
@@ -2810,7 +3122,8 @@ function renderHist(R){
   drop.addEventListener('drop',e=>{ if(e.dataTransfer.files[0]) handle(e.dataTransfer.files[0]); });
   btn.onclick=()=>{
     const d=sel.value; if(!d||!HIST.byDate[d]) return;
-    if(_seasonNow()==='윈터'){ renderWinterHist(buildWinterHist(d)); }
+    if(isZero()){ renderZeroHist(buildZeroHist(d)); }
+    else if(_seasonNow()==='윈터'){ renderWinterHist(buildWinterHist(d)); }
     else { renderHist(buildCumulativeResult(d)); }
     $R.getElementById('histList').style.display='none';
     $R.getElementById('histView').style.display='block';
