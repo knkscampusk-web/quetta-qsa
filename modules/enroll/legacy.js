@@ -48,7 +48,7 @@ let _sbState=null; // 캐시
 /* ===================================================================
  * 0-3) 구글시트 웹앱(Apps Script) — 마스터/접수현황 읽기 전용
  * =================================================================== */
-const GS_URL   = 'https://script.google.com/macros/s/AKfycbwGobQP8RxtaaUsenXygk4lkCFvlv2vg1RLiUUHp8Dwg-O7ZHOtpg4G9ax8D6_lor33Xw/exec';
+const GS_URL   = 'https://script.google.com/macros/s/AKfycbyjRyYc9_f3eOh2iq73WZZTXEyeKjpFN0MEGE62ISABLzOQa4hDQk9Lw1pQM_u0AIZnmg/exec';
 const GS_TOKEN = 'quetta9f3k2xQ';
 const GS_WRITE_TOKEN = 'quettawrite7z9';   // 쓰기 전용 토큰
 // 쓰기 공통 — GET으로 보낸다.
